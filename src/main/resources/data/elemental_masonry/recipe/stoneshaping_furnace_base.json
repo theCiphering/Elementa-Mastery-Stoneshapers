@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "S": {
+      "item": "elemental_masonry:infused_stone"
+    },
+    "C": {
+      "item": "elemental_masonry:stoneshaping_chimney"
+    },
+    "B": {
+      "item": "minecraft:blast_furnace"
+    },
+    "I": {
+      "item": "minecraft:iron_ingot"
+    }
+  },
+  "pattern": [
+    "SCS",
+    "SBS",
+    "III"
+  ],
+  "result": {
+    "count": 1,
+    "id": "elemental_masonry:stoneshaping_furnace_base"
+  }
+}

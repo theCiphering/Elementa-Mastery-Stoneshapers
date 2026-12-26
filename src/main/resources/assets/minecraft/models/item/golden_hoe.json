@@ -1,0 +1,13 @@
+{
+  "parent": "minecraft:item/handheld",
+  "textures": {
+    "layer0": "minecraft:item/golden_hoe"
+  },
+  "overrides": [
+    { "predicate": { "elemental_masonry:infusion": 0.1 }, "model": "elemental_masonry:item/infused_golden_hoe_granite" },
+    { "predicate": { "elemental_masonry:infusion": 0.2 }, "model": "elemental_masonry:item/infused_golden_hoe_sand" },
+    { "predicate": { "elemental_masonry:infusion": 0.3 }, "model": "elemental_masonry:item/infused_golden_hoe_ember" },
+    { "predicate": { "elemental_masonry:infusion": 0.4 }, "model": "elemental_masonry:item/infused_golden_hoe_glacial" },
+    { "predicate": { "elemental_masonry:infusion": 0.5 }, "model": "elemental_masonry:item/infused_golden_hoe_frostfire" }
+  ]
+}

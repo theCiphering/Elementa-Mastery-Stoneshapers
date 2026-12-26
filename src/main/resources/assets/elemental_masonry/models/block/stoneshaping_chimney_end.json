@@ -1,0 +1,35 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "elemental_masonry:block/furnace_masonry",
+    "masonry": "elemental_masonry:block/furnace_masonry",
+    "iron": "elemental_masonry:block/furnace_copper_pipe",
+    "vent": "elemental_masonry:block/furnace_chimney_vent"
+  },
+  "elements": [
+    {
+      "name": "neck",
+      "from": [4, 4, 2.5],
+      "to": [12, 12, 4],
+      "faces": {
+        "west": { "texture": "#masonry" },
+        "east": { "texture": "#masonry" },
+        "up":   { "texture": "#masonry" },
+        "down": { "texture": "#masonry" }
+      }
+    },
+    {
+      "name": "exhaust_hood",
+      "from": [3, 3, 0],
+      "to": [13, 13, 2.5],
+      "faces": {
+        "north": { "texture": "#vent", "uv": [0, 0, 16, 16] },
+        "south": { "texture": "#iron" },
+        "west":  { "texture": "#iron" },
+        "east":  { "texture": "#iron" },
+        "up":    { "texture": "#iron" },
+        "down":  { "texture": "#iron" }
+      }
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "elemental_masonry:emberstone",
+    "elemental_masonry:embercobblestone",
+    "elemental_masonry:taigastone",
+    "elemental_masonry:taigacobblestone"
+  ]
+}

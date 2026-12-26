@@ -1,0 +1,101 @@
+package com.elementalmasonry.registry;
+
+import com.elementalmasonry.ElementalMasonry;
+import com.elementalmasonry.block.StoneshaperCrownBlock;
+import com.elementalmasonry.block.StoneshapingChimneyBlock;
+import com.elementalmasonry.block.StoneshapingFurnaceBaseBlock;
+import net.fabricmc.fabric.api.itemgroup.v1.ItemGroupEvents;
+import net.minecraft.core.Registry;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.world.item.BlockItem;
+import net.minecraft.world.item.CreativeModeTabs;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.Rarity;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.state.BlockBehaviour;
+import net.minecraft.world.level.material.MapColor;
+
+public final class ModBlocks {
+	public static final Block EMBERSTONE = registerBlock(
+			"emberstone",
+			new Block(BlockBehaviour.Properties.ofFullCopy(Blocks.STONE).mapColor(MapColor.TERRACOTTA_ORANGE)),
+			new Item.Properties()
+	);
+	public static final Block EMBERCOBBLESTONE = registerBlock(
+			"embercobblestone",
+			new Block(BlockBehaviour.Properties.ofFullCopy(Blocks.COBBLESTONE).mapColor(MapColor.TERRACOTTA_ORANGE)),
+			new Item.Properties()
+	);
+
+	public static final Block TAIGASTONE = registerBlock(
+			"taigastone",
+			new Block(BlockBehaviour.Properties.ofFullCopy(Blocks.STONE).mapColor(MapColor.TERRACOTTA_BROWN)),
+			new Item.Properties()
+	);
+	public static final Block TAIGACOBBLESTONE = registerBlock(
+			"taigacobblestone",
+			new Block(BlockBehaviour.Properties.ofFullCopy(Blocks.COBBLESTONE).mapColor(MapColor.TERRACOTTA_BROWN)),
+			new Item.Properties()
+	);
+
+	public static final Block STONESHAPING_FURNACE_BASE = registerFurnaceBase("stoneshaping_furnace_base");
+	public static final Block STONESHAPING_CHIMNEY = registerBlock(
+			"stoneshaping_chimney",
+			new StoneshapingChimneyBlock(
+					BlockBehaviour.Properties.ofFullCopy(Blocks.STONE)
+							.mapColor(MapColor.STONE)
+							.strength(3.0f, 6.0f)
+							.noOcclusion()
+			),
+			new Item.Properties()
+	);
+
+	public static final Block STONESHAPER_CROWN = registerBlock(
+			"stoneshaper_crown",
+			new StoneshaperCrownBlock(
+					BlockBehaviour.Properties.ofFullCopy(Blocks.IRON_BLOCK)
+							.mapColor(MapColor.METAL)
+							.strength(4.0f, 8.0f)
+							.noOcclusion()
+			),
+			new Item.Properties()
+	);
+
+	private ModBlocks() {
+	}
+
+	private static Block registerFurnaceBase(String name) {
+		return registerBlock(
+				name,
+				new StoneshapingFurnaceBaseBlock(
+						BlockBehaviour.Properties.ofFullCopy(Blocks.STONE)
+								.mapColor(MapColor.STONE)
+								.strength(3.5f, 6.0f)
+								.noOcclusion()
+								.lightLevel(state -> state.getValue(StoneshapingFurnaceBaseBlock.HEAT_ACTIVE) ? 10 : 0)
+				),
+				new Item.Properties().rarity(Rarity.UNCOMMON)
+		);
+	}
+
+	private static Block registerBlock(String name, Block block, Item.Properties itemProperties) {
+		Block registered = Registry.register(BuiltInRegistries.BLOCK, ElementalMasonry.id(name), block);
+		Registry.register(BuiltInRegistries.ITEM, ElementalMasonry.id(name), new BlockItem(registered, itemProperties));
+		return registered;
+	}
+
+	public static void registerAll() {
+		ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.BUILDING_BLOCKS).register(entries -> {
+			entries.accept(EMBERSTONE);
+			entries.accept(EMBERCOBBLESTONE);
+			entries.accept(TAIGASTONE);
+			entries.accept(TAIGACOBBLESTONE);
+		});
+
+		ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.FUNCTIONAL_BLOCKS).register(entries -> {
+			entries.accept(STONESHAPING_FURNACE_BASE);
+			entries.accept(STONESHAPING_CHIMNEY);
+		});
+	}
+}

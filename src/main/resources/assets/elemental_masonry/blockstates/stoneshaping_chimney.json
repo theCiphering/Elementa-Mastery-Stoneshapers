@@ -1,0 +1,23 @@
+{
+  "multipart": [
+    { "apply": { "model": "elemental_masonry:block/stoneshaping_chimney_core" } },
+    { "when": { "in": "north" }, "apply": { "model": "elemental_masonry:block/stoneshaping_chimney_arm" } },
+    { "when": { "out": "north", "end": "false" }, "apply": { "model": "elemental_masonry:block/stoneshaping_chimney_arm" } },
+    { "when": { "out": "north", "end": "true" }, "apply": { "model": "elemental_masonry:block/stoneshaping_chimney_end" } },
+    { "when": { "in": "east" }, "apply": { "model": "elemental_masonry:block/stoneshaping_chimney_arm", "y": 90 } },
+    { "when": { "out": "east", "end": "false" }, "apply": { "model": "elemental_masonry:block/stoneshaping_chimney_arm", "y": 90 } },
+    { "when": { "out": "east", "end": "true" }, "apply": { "model": "elemental_masonry:block/stoneshaping_chimney_end", "y": 90 } },
+    { "when": { "in": "south" }, "apply": { "model": "elemental_masonry:block/stoneshaping_chimney_arm", "y": 180 } },
+    { "when": { "out": "south", "end": "false" }, "apply": { "model": "elemental_masonry:block/stoneshaping_chimney_arm", "y": 180 } },
+    { "when": { "out": "south", "end": "true" }, "apply": { "model": "elemental_masonry:block/stoneshaping_chimney_end", "y": 180 } },
+    { "when": { "in": "west" }, "apply": { "model": "elemental_masonry:block/stoneshaping_chimney_arm", "y": 270 } },
+    { "when": { "out": "west", "end": "false" }, "apply": { "model": "elemental_masonry:block/stoneshaping_chimney_arm", "y": 270 } },
+    { "when": { "out": "west", "end": "true" }, "apply": { "model": "elemental_masonry:block/stoneshaping_chimney_end", "y": 270 } },
+    { "when": { "in": "up" }, "apply": { "model": "elemental_masonry:block/stoneshaping_chimney_arm", "x": 270 } },
+    { "when": { "out": "up", "end": "false" }, "apply": { "model": "elemental_masonry:block/stoneshaping_chimney_arm", "x": 270 } },
+    { "when": { "out": "up", "end": "true" }, "apply": { "model": "elemental_masonry:block/stoneshaping_chimney_end", "x": 270 } },
+    { "when": { "in": "down" }, "apply": { "model": "elemental_masonry:block/stoneshaping_chimney_arm", "x": 90 } },
+    { "when": { "out": "down", "end": "false" }, "apply": { "model": "elemental_masonry:block/stoneshaping_chimney_arm", "x": 90 } },
+    { "when": { "out": "down", "end": "true" }, "apply": { "model": "elemental_masonry:block/stoneshaping_chimney_end", "x": 90 } }
+  ]
+}

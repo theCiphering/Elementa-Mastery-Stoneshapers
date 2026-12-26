@@ -1,0 +1,22 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "elemental_masonry:block/furnace_masonry",
+    "iron": "elemental_masonry:block/furnace_copper_pipe"
+  },
+  "elements": [
+    {
+      "name": "core",
+      "from": [4, 4, 4],
+      "to": [12, 12, 12],
+      "faces": {
+        "north": { "texture": "#iron" },
+        "south": { "texture": "#iron" },
+        "west":  { "texture": "#iron" },
+        "east":  { "texture": "#iron" },
+        "up":    { "texture": "#iron" },
+        "down":  { "texture": "#iron" }
+      }
+    }
+  ]
+}

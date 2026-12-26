@@ -1,0 +1,22 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "elemental_masonry:block/furnace_masonry",
+    "masonry": "elemental_masonry:block/furnace_masonry"
+  },
+  "elements": [
+    {
+      "name": "arm",
+      "from": [4, 4, 0],
+      "to": [12, 12, 4],
+      "faces": {
+        "north": { "texture": "#masonry" },
+        "south": { "texture": "#masonry" },
+        "west":  { "texture": "#masonry" },
+        "east":  { "texture": "#masonry" },
+        "up":    { "texture": "#masonry" },
+        "down":  { "texture": "#masonry" }
+      }
+    }
+  ]
+}

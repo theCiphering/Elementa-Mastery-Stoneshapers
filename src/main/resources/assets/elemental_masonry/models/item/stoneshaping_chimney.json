@@ -1,0 +1,54 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "elemental_masonry:block/furnace_masonry",
+    "masonry": "elemental_masonry:block/furnace_masonry",
+    "iron": "elemental_masonry:block/furnace_copper_pipe",
+    "vent": "elemental_masonry:block/furnace_chimney_vent"
+  },
+  "elements": [
+    {
+      "from": [4, 0, 4],
+      "to": [12, 5, 12],
+      "faces": {
+        "north": { "texture": "#masonry" },
+        "south": { "texture": "#masonry" },
+        "west":  { "texture": "#masonry" },
+        "east":  { "texture": "#masonry" },
+        "down":  { "texture": "#masonry" }
+      }
+    },
+    {
+      "from": [4, 5, 4],
+      "to": [12, 10, 12],
+      "faces": {
+        "north": { "texture": "#iron" },
+        "south": { "texture": "#iron" },
+        "west":  { "texture": "#iron" },
+        "east":  { "texture": "#iron" }
+      }
+    },
+    {
+      "from": [4, 10, 4],
+      "to": [12, 13.5, 12],
+      "faces": {
+        "north": { "texture": "#masonry" },
+        "south": { "texture": "#masonry" },
+        "west":  { "texture": "#masonry" },
+        "east":  { "texture": "#masonry" }
+      }
+    },
+    {
+      "from": [3, 13.5, 3],
+      "to": [13, 16, 13],
+      "faces": {
+        "north": { "texture": "#iron" },
+        "south": { "texture": "#iron" },
+        "west":  { "texture": "#iron" },
+        "east":  { "texture": "#iron" },
+        "up":    { "texture": "#vent", "uv": [0, 0, 16, 16] },
+        "down":  { "texture": "#iron" }
+      }
+    }
+  ]
+}

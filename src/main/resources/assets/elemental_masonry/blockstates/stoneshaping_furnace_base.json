@@ -1,0 +1,8 @@
+{
+  "variants": {
+    "facing=north": { "model": "elemental_masonry:block/stoneshaping_furnace_base" },
+    "facing=east":  { "model": "elemental_masonry:block/stoneshaping_furnace_base", "y": 90 },
+    "facing=south": { "model": "elemental_masonry:block/stoneshaping_furnace_base", "y": 180 },
+    "facing=west":  { "model": "elemental_masonry:block/stoneshaping_furnace_base", "y": 270 }
+  }
+}

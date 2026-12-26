@@ -1,0 +1,11 @@
+{
+  "replace": false,
+  "values": [
+    "elemental_masonry:stoneshaping_furnace_base",
+    "elemental_masonry:stoneshaping_chimney",
+    "elemental_masonry:emberstone",
+    "elemental_masonry:embercobblestone",
+    "elemental_masonry:taigastone",
+    "elemental_masonry:taigacobblestone"
+  ]
+}

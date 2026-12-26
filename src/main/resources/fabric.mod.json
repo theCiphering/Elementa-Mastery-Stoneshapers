@@ -1,0 +1,40 @@
+{
+	"schemaVersion": 1,
+	"id": "elemental_masonry",
+	"version": "${version}",
+	"name": "Elemental Masonry",
+	"description": "Stoneworking, elemental rocks, and elementals for Minecraft 1.21.1.",
+	"authors": [
+		"Miguel Rodrigues"
+	],
+	"license": "MIT",
+	"icon": "assets/elemental_masonry/icon.png",
+	"environment": "*",
+	"entrypoints": {
+		"main": [
+			"com.elementalmasonry.ElementalMasonry"
+		],
+		"client": [
+			"com.elementalmasonry.client.ElementalMasonryClient"
+		],
+		"jade": [
+			"com.elementalmasonry.compat.ElementalMasonryJadePlugin"
+		],
+		"rei_client": [
+			"com.elementalmasonry.compat.rei.ElementalMasonryReiClientPlugin"
+		]
+	},
+	"mixins": [
+		"elemental_masonry.mixins.json",
+		{
+			"config": "elemental_masonry.client.mixins.json",
+			"environment": "client"
+		}
+	],
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "~1.21.1",
+		"java": ">=21",
+		"fabric-api": "*"
+	}
+}

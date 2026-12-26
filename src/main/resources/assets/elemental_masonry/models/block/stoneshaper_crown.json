@@ -1,0 +1,47 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "iron": "minecraft:block/iron_block",
+    "anvil": "minecraft:block/anvil",
+    "infused": "elemental_masonry:block/stoneshaping_furnace_infused",
+    "particle": "minecraft:block/iron_block"
+  },
+  "elements": [
+    {
+      "from": [1, 0, 1],
+      "to": [15, 6, 15],
+      "faces": {
+        "north": {"texture": "#anvil"},
+        "south": {"texture": "#anvil"},
+        "east": {"texture": "#anvil"},
+        "west": {"texture": "#anvil"},
+        "up": {"texture": "#iron"},
+        "down": {"texture": "#anvil"}
+      }
+    },
+    {
+      "from": [3, 6, 3],
+      "to": [13, 12, 13],
+      "faces": {
+        "north": {"texture": "#infused"},
+        "south": {"texture": "#infused"},
+        "east": {"texture": "#infused"},
+        "west": {"texture": "#infused"},
+        "up": {"texture": "#iron"},
+        "down": {"texture": "#iron"}
+      }
+    },
+    {
+      "from": [5, 12, 5],
+      "to": [11, 15, 11],
+      "faces": {
+        "north": {"texture": "#iron"},
+        "south": {"texture": "#iron"},
+        "east": {"texture": "#iron"},
+        "west": {"texture": "#iron"},
+        "up": {"texture": "#infused"},
+        "down": {"texture": "#iron"}
+      }
+    }
+  ]
+}
