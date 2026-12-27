@@ -30,5 +30,5 @@ To build, run, and continue developing this project in any IDE (VS Code, Intelli
   .\gradlew.bat runServer
   ```
 - **Generate IDE run configurations (if needed):**
-  - **VS Code / Antigravity:** Open the folder; `.vscode/launch.json` is included.
+  - **VS Code / Antigravity:** Open the folder; `.vscode/launch.json` is included. To get the instant Run & Debug button on the side panel, install the **Gradle for Java** (`vscjava.vscode-gradle`) or **Extension Pack for Java** (`vscjava.vscode-java-pack`) extension, or use the included `.vscode/launch.json` configurations.
   - **IntelliJ IDEA:** Import `build.gradle` as a Gradle project.
