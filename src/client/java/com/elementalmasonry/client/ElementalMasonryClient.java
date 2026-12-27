@@ -4,27 +4,42 @@ import com.elementalmasonry.ElementalMasonry;
 import com.elementalmasonry.client.model.CobblerModel;
 import com.elementalmasonry.client.model.EmberstoneElementalModel;
 import com.elementalmasonry.client.model.GranelingModel;
+import com.elementalmasonry.client.model.LivingAerolithModel;
+import com.elementalmasonry.client.model.LivingDripstoneModel;
+import com.elementalmasonry.client.render.LivingAerolithRenderer;
+import com.elementalmasonry.client.render.LivingDripstoneRenderer;
 import com.elementalmasonry.client.model.SandstoneSentinelModel;
+import com.elementalmasonry.client.model.ShamanAccessoriesModel;
+import com.elementalmasonry.client.model.StoneshaperMerchantPackModel;
 import com.elementalmasonry.client.model.TaigastoneElementalModel;
 import com.elementalmasonry.client.render.CobblerRenderer;
 import com.elementalmasonry.client.render.EmberstoneElementalRenderer;
+import com.elementalmasonry.client.render.GeodeFillerRenderer;
 import com.elementalmasonry.client.render.GranelingRenderer;
 import com.elementalmasonry.client.render.ModModelLayers;
 import com.elementalmasonry.client.render.SandstoneSentinelRenderer;
+import com.elementalmasonry.client.render.ShamanAccessoriesLayer;
+import com.elementalmasonry.client.render.StoneshaperMerchantPackLayer;
 import com.elementalmasonry.client.render.StoneshapingFurnaceRenderer;
 import com.elementalmasonry.client.render.TaigastoneElementalRenderer;
 import com.elementalmasonry.client.screen.StoneshapingFurnaceScreen;
+import com.elementalmasonry.client.screen.ShamanTrialsScreen;
 import com.elementalmasonry.infusion.ElementalFusion;
 import com.elementalmasonry.infusion.ModToolEffects;
+import com.elementalmasonry.network.ModNetworking;
 import com.elementalmasonry.registry.ModBlockEntities;
 import com.elementalmasonry.registry.ModBlocks;
+import com.elementalmasonry.registry.ModDataComponents;
 import com.elementalmasonry.registry.ModEntities;
 import com.elementalmasonry.registry.ModMenuTypes;
+import com.elementalmasonry.shaman.TotemElement;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.blockrenderlayer.v1.BlockRenderLayerMap;
 import net.fabricmc.fabric.api.client.item.v1.ItemTooltipCallback;
+import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.fabricmc.fabric.api.client.rendering.v1.EntityModelLayerRegistry;
 import net.fabricmc.fabric.api.client.rendering.v1.EntityRendererRegistry;
+import net.fabricmc.fabric.api.client.rendering.v1.LivingEntityFeatureRendererRegistrationCallback;
 import com.elementalmasonry.client.renderer.ThrownSandRodRenderer;
 import com.elementalmasonry.client.renderer.LivingCinderRenderer;
 import com.elementalmasonry.client.model.LivingCinderModel;
@@ -39,6 +54,8 @@ import net.minecraft.client.gui.screens.MenuScreens;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderers;
 import net.minecraft.client.renderer.entity.ThrownItemRenderer;
+import net.minecraft.client.renderer.entity.VillagerRenderer;
+import net.minecraft.client.renderer.entity.ZombieVillagerRenderer;
 import net.minecraft.client.renderer.item.ItemProperties;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.Item;
@@ -52,7 +69,25 @@ public class ElementalMasonryClient implements ClientModInitializer {
 		EntityModelLayerRegistry.registerModelLayer(ModModelLayers.COBBLER, CobblerModel::createBodyLayer);
 		EntityModelLayerRegistry.registerModelLayer(ModModelLayers.EMBERSTONE_ELEMENTAL, EmberstoneElementalModel::createBodyLayer);
 		EntityModelLayerRegistry.registerModelLayer(ModModelLayers.TAIGASTONE_ELEMENTAL, TaigastoneElementalModel::createBodyLayer);
+		EntityModelLayerRegistry.registerModelLayer(ModModelLayers.SHAMAN_ACCESSORIES, ShamanAccessoriesModel::createBodyLayer);
+		EntityModelLayerRegistry.registerModelLayer(ModModelLayers.STONESHAPER_MERCHANT_PACK, StoneshaperMerchantPackModel::createBodyLayer);
 
+		LivingEntityFeatureRendererRegistrationCallback.EVENT.register((entityType, entityRenderer, registrationHelper, context) -> {
+			if (entityRenderer instanceof VillagerRenderer villagerRenderer) {
+				registrationHelper.register(new ShamanAccessoriesLayer<>(villagerRenderer, context.getModelSet()));
+				registrationHelper.register(new StoneshaperMerchantPackLayer<>(villagerRenderer, context.getModelSet()));
+			} else if (entityRenderer instanceof ZombieVillagerRenderer zombieVillagerRenderer) {
+				registrationHelper.register(new ShamanAccessoriesLayer<>(zombieVillagerRenderer, context.getModelSet()));
+				registrationHelper.register(new StoneshaperMerchantPackLayer<>(zombieVillagerRenderer, context.getModelSet()));
+			}
+		});
+
+		EntityRendererRegistry.register(ModEntities.LIVING_AEROLITH, LivingAerolithRenderer::new);
+		net.fabricmc.fabric.api.client.rendering.v1.EntityModelLayerRegistry.registerModelLayer(
+				ModModelLayers.LIVING_AEROLITH, LivingAerolithModel::createBodyLayer);
+		EntityRendererRegistry.register(ModEntities.LIVING_DRIPSTONE, LivingDripstoneRenderer::new);
+		net.fabricmc.fabric.api.client.rendering.v1.EntityModelLayerRegistry.registerModelLayer(
+				ModModelLayers.LIVING_DRIPSTONE, LivingDripstoneModel::createBodyLayer);
 		EntityRendererRegistry.register(ModEntities.GRANELING, GranelingRenderer::new);
 		EntityRendererRegistry.register(ModEntities.SANDSTONE_SENTINEL, SandstoneSentinelRenderer::new);
 		EntityRendererRegistry.register(ModEntities.COBBLER, CobblerRenderer::new);
@@ -84,20 +119,44 @@ public class ElementalMasonryClient implements ClientModInitializer {
 
 		MenuScreens.register(ModMenuTypes.STONESHAPING_FURNACE, StoneshapingFurnaceScreen::new);
 		BlockEntityRenderers.register(ModBlockEntities.STONESHAPING_FURNACE, StoneshapingFurnaceRenderer::new);
+		BlockEntityRenderers.register(ModBlockEntities.GEODE_FILLER, GeodeFillerRenderer::new);
+
+		ClientPlayNetworking.registerGlobalReceiver(ModNetworking.OpenShamanTrialsPayload.TYPE, (payload, context) ->
+				context.client().execute(() -> {
+					if (context.client().screen instanceof ShamanTrialsScreen screen) {
+						screen.updateData(payload);
+					} else {
+						context.client().setScreen(new ShamanTrialsScreen(payload));
+					}
+				}));
 
 		for (Item tool : new Item[]{
 				Items.IRON_SWORD, Items.IRON_PICKAXE, Items.IRON_AXE, Items.IRON_SHOVEL, Items.IRON_HOE,
 				Items.GOLDEN_SWORD, Items.GOLDEN_PICKAXE, Items.GOLDEN_AXE, Items.GOLDEN_SHOVEL, Items.GOLDEN_HOE
 		}) {
 			ItemProperties.register(tool, ElementalMasonry.id("infusion"),
-					(stack, level, entity, seed) -> ModToolEffects.getInfusion(stack).ordinal() * 0.1f);
+					(stack, level, entity, seed) -> ModToolEffects.getInfusion(stack).getModelPredicate());
 		}
+
+		ItemProperties.register(ModBlocks.SHAMAN_TOTEM.asItem(), ElementalMasonry.id("totem_element"),
+				(stack, level, entity, seed) ->
+						stack.getOrDefault(ModDataComponents.TOTEM_ELEMENT, TotemElement.NONE).ordinal() * 0.1f);
 
 		ItemTooltipCallback.EVENT.register((stack, tooltipContext, tooltipFlag, lines) -> {
 			ElementalFusion fusion = ModToolEffects.getInfusion(stack);
 			if (fusion != ElementalFusion.NONE) {
 				lines.add(Component.literal("Infusion: ").withStyle(ChatFormatting.GRAY)
 						.append(fusion.getBadgeComponent()));
+			}
+			TotemElement totemElement = stack.getOrDefault(ModDataComponents.TOTEM_ELEMENT, TotemElement.NONE);
+			if (totemElement != TotemElement.NONE) {
+				int ticks = stack.getOrDefault(ModDataComponents.TOTEM_TICKS, 0);
+				lines.add(Component.literal("Attuned: ").withStyle(ChatFormatting.GRAY)
+						.append(totemElement.formattedName()));
+				if (ticks > 0) {
+					lines.add(Component.literal("Duration: " + TotemElement.formatDuration(ticks))
+							.withStyle(ChatFormatting.DARK_GRAY));
+				}
 			}
 		});
 	}

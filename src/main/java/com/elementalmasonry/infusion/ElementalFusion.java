@@ -11,13 +11,15 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.StringRepresentable;
 
 public enum ElementalFusion implements StringRepresentable {
-	NONE("none", "None", ChatFormatting.GRAY, "fusion_none"),
-	GRANITE("granite", "Granite Infused", ChatFormatting.GOLD, "fusion_granite"),
-	SAND("sand", "Sand Infused", ChatFormatting.YELLOW, "fusion_sand"),
-	CINDER("cinder", "Cinder Infused", ChatFormatting.RED, "fusion_cinder"),
-	EMBER("ember", "Ember Infused", ChatFormatting.GOLD, "fusion_ember"),
-	GLACIAL("glacial", "Glacial Infused", ChatFormatting.AQUA, "fusion_glacial"),
-	FROSTFIRE("frostfire", "Frostfire Infused", ChatFormatting.LIGHT_PURPLE, "fusion_frostfire");
+	NONE("none", "None", ChatFormatting.GRAY, "fusion_none", 0.0f),
+	GRANITE("granite", "Granite Infused", ChatFormatting.GOLD, "fusion_granite", 0.1f),
+	SAND("sand", "Sand Infused", ChatFormatting.YELLOW, "fusion_sand", 0.2f),
+	CINDER("cinder", "Cinder Infused", ChatFormatting.RED, "fusion_cinder", 0.3f),
+	EMBER("ember", "Ember Infused", ChatFormatting.GOLD, "fusion_ember", 0.4f),
+	GLACIAL("glacial", "Glacial Infused", ChatFormatting.AQUA, "fusion_glacial", 0.5f),
+	FROSTFIRE("frostfire", "Frostfire Infused", ChatFormatting.LIGHT_PURPLE, "fusion_frostfire", 0.6f),
+	AEROLITH("aerolith", "Aerolith Infused", ChatFormatting.AQUA, "fusion_aerolith", 0.7f),
+	DRIPSTONE("dripstone", "Dripstone Infused", ChatFormatting.GOLD, "fusion_dripstone", 0.8f);
 
 	public static final Codec<ElementalFusion> CODEC = StringRepresentable.fromEnum(ElementalFusion::values);
 	public static final StreamCodec<ByteBuf, ElementalFusion> STREAM_CODEC =
@@ -27,12 +29,18 @@ public enum ElementalFusion implements StringRepresentable {
 	private final String displayName;
 	private final ChatFormatting color;
 	private final ResourceLocation iconTexture;
+	private final float modelPredicate;
 
-	ElementalFusion(String id, String displayName, ChatFormatting color, String iconName) {
+	ElementalFusion(String id, String displayName, ChatFormatting color, String iconName, float modelPredicate) {
 		this.id = id;
 		this.displayName = displayName;
 		this.color = color;
 		this.iconTexture = ElementalMasonry.id("textures/gui/" + iconName + ".png");
+		this.modelPredicate = modelPredicate;
+	}
+
+	public float getModelPredicate() {
+		return this.modelPredicate;
 	}
 
 	@Override

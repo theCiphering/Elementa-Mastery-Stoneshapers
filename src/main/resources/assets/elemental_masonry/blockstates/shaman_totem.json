@@ -1,0 +1,28 @@
+{
+  "variants": {
+    "element=none,facing=north":       { "model": "elemental_masonry:block/shaman_totem" },
+    "element=none,facing=east":        { "model": "elemental_masonry:block/shaman_totem", "y": 90 },
+    "element=none,facing=south":       { "model": "elemental_masonry:block/shaman_totem", "y": 180 },
+    "element=none,facing=west":        { "model": "elemental_masonry:block/shaman_totem", "y": 270 },
+    "element=melodies,facing=north":   { "model": "elemental_masonry:block/shaman_totem_melodies" },
+    "element=melodies,facing=east":    { "model": "elemental_masonry:block/shaman_totem_melodies", "y": 90 },
+    "element=melodies,facing=south":   { "model": "elemental_masonry:block/shaman_totem_melodies", "y": 180 },
+    "element=melodies,facing=west":    { "model": "elemental_masonry:block/shaman_totem_melodies", "y": 270 },
+    "element=ignition,facing=north":   { "model": "elemental_masonry:block/shaman_totem_ignition" },
+    "element=ignition,facing=east":    { "model": "elemental_masonry:block/shaman_totem_ignition", "y": 90 },
+    "element=ignition,facing=south":   { "model": "elemental_masonry:block/shaman_totem_ignition", "y": 180 },
+    "element=ignition,facing=west":    { "model": "elemental_masonry:block/shaman_totem_ignition", "y": 270 },
+    "element=exhaustion,facing=north": { "model": "elemental_masonry:block/shaman_totem_exhaustion" },
+    "element=exhaustion,facing=east":  { "model": "elemental_masonry:block/shaman_totem_exhaustion", "y": 90 },
+    "element=exhaustion,facing=south": { "model": "elemental_masonry:block/shaman_totem_exhaustion", "y": 180 },
+    "element=exhaustion,facing=west":  { "model": "elemental_masonry:block/shaman_totem_exhaustion", "y": 270 },
+    "element=levity,facing=north":     { "model": "elemental_masonry:block/shaman_totem_levity" },
+    "element=levity,facing=east":      { "model": "elemental_masonry:block/shaman_totem_levity", "y": 90 },
+    "element=levity,facing=south":     { "model": "elemental_masonry:block/shaman_totem_levity", "y": 180 },
+    "element=levity,facing=west":      { "model": "elemental_masonry:block/shaman_totem_levity", "y": 270 },
+    "element=tremors,facing=north":    { "model": "elemental_masonry:block/shaman_totem_tremors" },
+    "element=tremors,facing=east":     { "model": "elemental_masonry:block/shaman_totem_tremors", "y": 90 },
+    "element=tremors,facing=south":    { "model": "elemental_masonry:block/shaman_totem_tremors", "y": 180 },
+    "element=tremors,facing=west":     { "model": "elemental_masonry:block/shaman_totem_tremors", "y": 270 }
+  }
+}

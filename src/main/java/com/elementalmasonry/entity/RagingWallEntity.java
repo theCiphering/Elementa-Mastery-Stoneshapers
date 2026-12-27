@@ -1,6 +1,5 @@
 package com.elementalmasonry.entity;
 
-import com.elementalmasonry.registry.ModItems;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
@@ -120,7 +119,7 @@ public class RagingWallEntity extends Monster {
 		}
 		if (source.getEntity() instanceof LivingEntity attacker) {
 			ItemStack weapon = attacker.getMainHandItem();
-			if (weapon.getItem() instanceof PickaxeItem || weapon.is(ModItems.MASONS_MAUL)) {
+			if (weapon.getItem() instanceof PickaxeItem) {
 				amount *= 1.55f;
 				this.playSound(SoundEvents.STONE_BREAK, 0.8f, 1.1f);
 			} else {

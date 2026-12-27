@@ -2,7 +2,9 @@ package com.elementalmasonry.registry;
 
 import com.elementalmasonry.ElementalMasonry;
 import com.elementalmasonry.entity.CobblerEntity;
+import com.elementalmasonry.entity.LivingAerolithEntity;
 import com.elementalmasonry.entity.LivingCinderEntity;
+import com.elementalmasonry.entity.LivingDripstoneEntity;
 import com.elementalmasonry.entity.RagingMagmaEntity;
 import com.elementalmasonry.entity.RagingGargoyleEntity;
 import com.elementalmasonry.entity.RagingWallEntity;
@@ -22,6 +24,18 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobCategory;
 
 public final class ModEntities {
+	public static final EntityType<LivingAerolithEntity> LIVING_AEROLITH = register(
+			"living_aerolith",
+			EntityType.Builder.of(LivingAerolithEntity::new, MobCategory.CREATURE)
+					.sized(0.55f, 0.45f)
+	);
+
+	public static final EntityType<LivingDripstoneEntity> LIVING_DRIPSTONE = register(
+			"living_dripstone",
+			EntityType.Builder.of(LivingDripstoneEntity::new, MobCategory.MONSTER)
+					.sized(0.65f, 1.05f)
+	);
+
 	public static final EntityType<LivingCinderEntity> LIVING_CINDER = register(
 			"living_cinder",
 			EntityType.Builder.of(LivingCinderEntity::new, MobCategory.CREATURE)
@@ -114,6 +128,8 @@ public final class ModEntities {
 	}
 
 	public static void registerAll() {
+		FabricDefaultAttributeRegistry.register(LIVING_AEROLITH, LivingAerolithEntity.createAttributes());
+		FabricDefaultAttributeRegistry.register(LIVING_DRIPSTONE, LivingDripstoneEntity.createAttributes());
 		FabricDefaultAttributeRegistry.register(LIVING_CINDER, LivingCinderEntity.createAttributes());
 		FabricDefaultAttributeRegistry.register(RAGING_MAGMA, RagingMagmaEntity.createAttributes());
 		FabricDefaultAttributeRegistry.register(RAGING_GARGOYLE, RagingGargoyleEntity.createAttributes());

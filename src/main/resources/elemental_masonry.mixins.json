@@ -5,7 +5,10 @@
 	"mixins": [
 		"ItemStackMixin",
 		"AnvilMenuMixin",
-		"FireBlockMixin"
+		"FireBlockMixin",
+		"VillagerMixin",
+		"EntityStepMixin",
+		"StructureTemplatePoolAccessor"
 	],
 	"injectors": {
 		"defaultRequire": 1

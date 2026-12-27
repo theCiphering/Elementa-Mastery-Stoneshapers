@@ -1,0 +1,25 @@
+{
+  "parent": "elemental_masonry:block/shaman_totem",
+  "overrides": [
+    {
+      "predicate": { "elemental_masonry:totem_element": 0.1 },
+      "model": "elemental_masonry:block/shaman_totem_melodies"
+    },
+    {
+      "predicate": { "elemental_masonry:totem_element": 0.2 },
+      "model": "elemental_masonry:block/shaman_totem_ignition"
+    },
+    {
+      "predicate": { "elemental_masonry:totem_element": 0.3 },
+      "model": "elemental_masonry:block/shaman_totem_exhaustion"
+    },
+    {
+      "predicate": { "elemental_masonry:totem_element": 0.4 },
+      "model": "elemental_masonry:block/shaman_totem_levity"
+    },
+    {
+      "predicate": { "elemental_masonry:totem_element": 0.5 },
+      "model": "elemental_masonry:block/shaman_totem_tremors"
+    }
+  ]
+}

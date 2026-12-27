@@ -2,6 +2,7 @@ package com.elementalmasonry.world;
 
 import com.elementalmasonry.ElementalMasonry;
 import com.elementalmasonry.entity.CobblerEntity;
+import com.elementalmasonry.entity.LivingDripstoneEntity;
 import com.elementalmasonry.entity.SnobblerEntity;
 import com.elementalmasonry.registry.ModEntities;
 import net.fabricmc.fabric.api.biome.v1.BiomeModifications;
@@ -53,6 +54,39 @@ public final class ModWorldGen {
 				2,
 				1,
 				2
+		);
+
+		// Living Aeroliths soaring over high peaks & open skies
+		BiomeModifications.addSpawn(
+				BiomeSelectors.includeByKey(
+						Biomes.STONY_PEAKS,
+						Biomes.JAGGED_PEAKS,
+						Biomes.FROZEN_PEAKS,
+						Biomes.MEADOW,
+						Biomes.WINDSWEPT_HILLS,
+						Biomes.PLAINS
+				),
+				MobCategory.CREATURE,
+				ModEntities.LIVING_AEROLITH,
+				5,
+				1,
+				2
+		);
+
+		// Living Dripstones in social clusters under dripstone ceilings
+		SpawnPlacements.register(
+				ModEntities.LIVING_DRIPSTONE,
+				SpawnPlacementTypes.ON_GROUND,
+				Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+				LivingDripstoneEntity::checkDripstoneSpawnRules
+		);
+		BiomeModifications.addSpawn(
+				BiomeSelectors.includeByKey(Biomes.DRIPSTONE_CAVES),
+				MobCategory.MONSTER,
+				ModEntities.LIVING_DRIPSTONE,
+				10,
+				3,
+				5
 		);
 
 		SpawnPlacements.register(
@@ -127,6 +161,40 @@ public final class ModWorldGen {
 				),
 				GenerationStep.Decoration.SURFACE_STRUCTURES,
 				ResourceKey.create(Registries.PLACED_FEATURE, ElementalMasonry.id("fortress_ruin"))
+		);
+
+		Registry.register(
+				BuiltInRegistries.FEATURE,
+				ElementalMasonry.id("shaman_hut"),
+				new ShamanHutFeature(NoneFeatureConfiguration.CODEC)
+		);
+
+		Registry.register(
+				BuiltInRegistries.FEATURE,
+				ElementalMasonry.id("shaman_encampment"),
+				new ShamanEncampmentFeature(NoneFeatureConfiguration.CODEC)
+		);
+
+		// Wild Elemental Shaman Encampments (2-3 huts, central bonfire, Cobbler pen) in high-elemental biomes
+		BiomeModifications.addFeature(
+				BiomeSelectors.includeByKey(
+						Biomes.STONY_PEAKS,
+						Biomes.WINDSWEPT_HILLS,
+						Biomes.WINDSWEPT_GRAVELLY_HILLS,
+						Biomes.DESERT,
+						Biomes.BADLANDS,
+						Biomes.SAVANNA_PLATEAU,
+						Biomes.SNOWY_SLOPES,
+						Biomes.SNOWY_TAIGA,
+						Biomes.GROVE,
+						Biomes.TAIGA,
+						Biomes.OLD_GROWTH_PINE_TAIGA,
+						Biomes.OLD_GROWTH_SPRUCE_TAIGA,
+						Biomes.SWAMP,
+						Biomes.MANGROVE_SWAMP
+				),
+				GenerationStep.Decoration.SURFACE_STRUCTURES,
+				ResourceKey.create(Registries.PLACED_FEATURE, ElementalMasonry.id("shaman_encampment"))
 		);
 	}
 }

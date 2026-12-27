@@ -1,0 +1,8 @@
+{
+  "variants": {
+    "facing=north": { "model": "elemental_masonry:block/uncarved_totem" },
+    "facing=east":  { "model": "elemental_masonry:block/uncarved_totem", "y": 90 },
+    "facing=south": { "model": "elemental_masonry:block/uncarved_totem", "y": 180 },
+    "facing=west":  { "model": "elemental_masonry:block/uncarved_totem", "y": 270 }
+  }
+}

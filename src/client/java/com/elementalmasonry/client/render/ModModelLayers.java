@@ -4,6 +4,10 @@ import com.elementalmasonry.ElementalMasonry;
 import net.minecraft.client.model.geom.ModelLayerLocation;
 
 public final class ModModelLayers {
+	public static final ModelLayerLocation LIVING_AEROLITH =
+			new ModelLayerLocation(ElementalMasonry.id("living_aerolith"), "main");
+	public static final ModelLayerLocation LIVING_DRIPSTONE =
+			new ModelLayerLocation(ElementalMasonry.id("living_dripstone"), "main");
 	public static final ModelLayerLocation GRANELING =
 			new ModelLayerLocation(ElementalMasonry.id("graneling"), "main");
 	public static final ModelLayerLocation SANDSTONE_SENTINEL =
@@ -14,6 +18,10 @@ public final class ModModelLayers {
 			new ModelLayerLocation(ElementalMasonry.id("emberstone_elemental"), "main");
 	public static final ModelLayerLocation TAIGASTONE_ELEMENTAL =
 			new ModelLayerLocation(ElementalMasonry.id("taigastone_elemental"), "main");
+	public static final ModelLayerLocation SHAMAN_ACCESSORIES =
+			new ModelLayerLocation(ElementalMasonry.id("shaman_accessories"), "main");
+	public static final ModelLayerLocation STONESHAPER_MERCHANT_PACK =
+			new ModelLayerLocation(ElementalMasonry.id("stoneshaper_merchant_pack"), "main");
 
 	private ModModelLayers() {
 	}

@@ -24,7 +24,7 @@ public class StoneshapingFurnaceMenu extends AbstractContainerMenu {
 	private final StoneshapingFurnaceBlockEntity blockEntity;
 
 	public StoneshapingFurnaceMenu(int containerId, Inventory playerInventory) {
-		this(containerId, playerInventory, new SimpleContainer(StoneshapingFurnaceBlockEntity.SLOT_COUNT), new SimpleContainerData(9));
+		this(containerId, playerInventory, new SimpleContainer(StoneshapingFurnaceBlockEntity.SLOT_COUNT), new SimpleContainerData(8));
 	}
 
 	public StoneshapingFurnaceMenu(int containerId, Inventory playerInventory, Container container, ContainerData data) {
@@ -79,6 +79,19 @@ public class StoneshapingFurnaceMenu extends AbstractContainerMenu {
 			}
 		});
 
+		// Filled Geode slot (sits at the Pressured Fusion display slot at 30, 82)
+		this.addSlot(new Slot(this.container, StoneshapingFurnaceBlockEntity.SLOT_GEODE, 30, 82) {
+			@Override
+			public boolean mayPlace(ItemStack stack) {
+				return getActiveFusion() == ElementalFusion.NONE && StoneshapingFurnaceBlockEntity.isFilledGeode(stack);
+			}
+
+			@Override
+			public int getMaxStackSize() {
+				return 1;
+			}
+		});
+
 		// Player Inventory (3x9)
 		for (int row = 0; row < 3; row++) {
 			for (int col = 0; col < 9; col++) {
@@ -92,9 +105,9 @@ public class StoneshapingFurnaceMenu extends AbstractContainerMenu {
 		}
 	}
 
-	public void dispelFusion() {
+	public void dispelFusion(Player player) {
 		if (this.blockEntity != null) {
-			this.blockEntity.dispelActiveFusion();
+			this.blockEntity.dispelActiveFusion(player);
 		}
 	}
 
@@ -124,6 +137,10 @@ public class StoneshapingFurnaceMenu extends AbstractContainerMenu {
 				}
 			} else if (stack.is(ModItems.INFUSED_STONE)) {
 				if (!this.moveItemStackTo(stack, 7, 8, false)) {
+					return ItemStack.EMPTY;
+				}
+			} else if (StoneshapingFurnaceBlockEntity.isFilledGeode(stack)) {
+				if (!this.moveItemStackTo(stack, StoneshapingFurnaceBlockEntity.SLOT_GEODE, StoneshapingFurnaceBlockEntity.SLOT_GEODE + 1, false)) {
 					return ItemStack.EMPTY;
 				}
 			} else if (AbstractFurnaceBlockEntity.isFuel(stack)) {
@@ -179,9 +196,5 @@ public class StoneshapingFurnaceMenu extends AbstractContainerMenu {
 		int ord = this.data.get(7);
 		ElementalFusion[] vals = ElementalFusion.values();
 		return (ord >= 0 && ord < vals.length) ? vals[ord] : ElementalFusion.NONE;
-	}
-
-	public boolean hasTier2Crown() {
-		return this.data.get(8) != 0;
 	}
 }

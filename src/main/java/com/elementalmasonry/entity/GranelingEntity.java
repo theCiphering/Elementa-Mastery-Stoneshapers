@@ -1,5 +1,7 @@
 package com.elementalmasonry.entity;
 
+import com.elementalmasonry.shaman.TotemBindable;
+import com.elementalmasonry.shaman.TotemElement;
 import com.elementalmasonry.world.GraniteColonyData;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.BlockParticleOption;
@@ -36,7 +38,7 @@ import org.jetbrains.annotations.Nullable;
 
 import java.util.EnumSet;
 
-public class GranelingEntity extends PathfinderMob {
+public class GranelingEntity extends PathfinderMob implements TotemBindable {
 	private static final EntityDataAccessor<Integer> DATA_VARIANT =
 			SynchedEntityData.defineId(GranelingEntity.class, EntityDataSerializers.INT);
 
@@ -44,6 +46,7 @@ public class GranelingEntity extends PathfinderMob {
 	private int curiousTicks;
 	@Nullable
 	private BlockPos homeGranitePos;
+	private AttractToTotemGoal attractToTotemGoal;
 
 	public GranelingEntity(EntityType<? extends PathfinderMob> entityType, Level level) {
 		super(entityType, level);
@@ -57,13 +60,22 @@ public class GranelingEntity extends PathfinderMob {
 
 	@Override
 	protected void registerGoals() {
+		this.attractToTotemGoal = new AttractToTotemGoal(this, 1.15);
 		this.goalSelector.addGoal(0, new FloatGoal(this));
+		this.goalSelector.addGoal(0, this.attractToTotemGoal);
 		this.goalSelector.addGoal(1, new GranelingLeapGoal(this));
 		this.goalSelector.addGoal(2, new WaterAvoidingRandomStrollGoal(this, 0.95));
 		this.goalSelector.addGoal(3, new LookAtPlayerGoal(this, Player.class, 7.0f));
 		this.goalSelector.addGoal(4, new RandomLookAroundGoal(this));
 
 		this.targetSelector.addGoal(1, new HurtByTargetGoal(this));
+	}
+
+	@Override
+	public void elementalMasonry$compelToTotem(BlockPos totemPos, TotemElement targetElement) {
+		if (this.attractToTotemGoal != null) {
+			this.attractToTotemGoal.compelTo(totemPos, targetElement);
+		}
 	}
 
 	public int getVariant() {

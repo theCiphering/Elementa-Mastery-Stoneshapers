@@ -1,0 +1,250 @@
+﻿{
+    "meta":  {
+                 "format_version":  "4.10",
+                 "model_format":  "modded_entity",
+                 "box_uv":  true
+             },
+    "textures":  [
+                     {
+                         "visible":  true,
+                         "id":  "0",
+                         "namespace":  "elemental_masonry",
+                         "uv_height":  32,
+                         "uv_width":  64,
+                         "name":  "living_dripstone.png",
+                         "source":  "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAAAgCAYAAACinX6EAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAFxSURBVGhD7ZjLDcIwEERdWg7UwIkaEKIKThwpgUpSDy0ExciWPV78yzpeSzkgmHjynohglVi9H7fleb/Y15qv55OX13dzzO2vx6jzMUvmqZIyt1wCz16AnDLKMJfK8XzMe/D0Bcgtc8sl8FRJ2WQuuQSeKilTMsyj8YIZECsbEfZr5RJ4wQyIld3MIZfA0zMgVl4+r2WZp9/nedIZZZhjvJZfpoZn/wI5ZW65BJ4dgjllzFvlmHvw7AzIKZtjlAzzKDzvPiBVdtc55BJ4+heQW6byFjmV9+Z59wGpslnjkkvg6SFILWJuIcf1Hjw7A3LKuG5yrRzXe/CC+4BYmVsugWeHILWImVsugec9C6TKCHdzjRz7PXjkfcC/MsK3yrHfg3fsCZaUUYa5VI7nY96DF+wHxMrccgm8Y0+wpEzJMI/GC2ZArGxE2K+VS+AFMyBWdjOHXAIvuSfYUi6BFzwLYG4pl8A79gRLyuYYJcM8Cu8Lcfj8E+SM47oAAAAASUVORK5CYII=",
+                         "height":  32,
+                         "particle":  false,
+                         "width":  64,
+                         "mode":  "bitmap",
+                         "uuid":  "tex-drip",
+                         "folder":  "entity",
+                         "saved":  true
+                     }
+                 ],
+    "elements":  [
+                     {
+                         "box_uv":  true,
+                         "uv_offset":  [
+                                           0,
+                                           0
+                                       ],
+                         "origin":  [
+                                        0,
+                                        3,
+                                        0
+                                    ],
+                         "type":  "cube",
+                         "locked":  false,
+                         "uuid":  "drip-base",
+                         "name":  "base",
+                         "from":  [
+                                      -3.5,
+                                      3,
+                                      -3.5
+                                  ],
+                         "rescale":  false,
+                         "to":  [
+                                    3.5,
+                                    8,
+                                    3.5
+                                ]
+                     },
+                     {
+                         "box_uv":  true,
+                         "uv_offset":  [
+                                           0,
+                                           12
+                                       ],
+                         "origin":  [
+                                        0,
+                                        8,
+                                        0
+                                    ],
+                         "type":  "cube",
+                         "locked":  false,
+                         "uuid":  "drip-mid",
+                         "name":  "mid",
+                         "from":  [
+                                      -2.5,
+                                      8,
+                                      -2.5
+                                  ],
+                         "rescale":  false,
+                         "to":  [
+                                    2.5,
+                                    13,
+                                    2.5
+                                ]
+                     },
+                     {
+                         "box_uv":  true,
+                         "uv_offset":  [
+                                           20,
+                                           12
+                                       ],
+                         "origin":  [
+                                        0,
+                                        13,
+                                        0
+                                    ],
+                         "type":  "cube",
+                         "locked":  false,
+                         "uuid":  "drip-tip",
+                         "name":  "tip",
+                         "from":  [
+                                      -1.5,
+                                      13,
+                                      -1.5
+                                  ],
+                         "rescale":  false,
+                         "to":  [
+                                    1.5,
+                                    17,
+                                    1.5
+                                ]
+                     },
+                     {
+                         "box_uv":  true,
+                         "uv_offset":  [
+                                           28,
+                                           0
+                                       ],
+                         "origin":  [
+                                        -2.5,
+                                        3,
+                                        -2.5
+                                    ],
+                         "type":  "cube",
+                         "locked":  false,
+                         "uuid":  "drip-lfl",
+                         "name":  "leg_fl",
+                         "from":  [
+                                      -3.5,
+                                      0,
+                                      -3.5
+                                  ],
+                         "rescale":  false,
+                         "to":  [
+                                    -1.5,
+                                    3,
+                                    -1.5
+                                ]
+                     },
+                     {
+                         "box_uv":  true,
+                         "uv_offset":  [
+                                           28,
+                                           0
+                                       ],
+                         "origin":  [
+                                        2.5,
+                                        3,
+                                        -2.5
+                                    ],
+                         "type":  "cube",
+                         "locked":  false,
+                         "uuid":  "drip-lfr",
+                         "name":  "leg_fr",
+                         "from":  [
+                                      1.5,
+                                      0,
+                                      -3.5
+                                  ],
+                         "rescale":  false,
+                         "to":  [
+                                    3.5,
+                                    3,
+                                    -1.5
+                                ]
+                     },
+                     {
+                         "box_uv":  true,
+                         "uv_offset":  [
+                                           28,
+                                           0
+                                       ],
+                         "origin":  [
+                                        -2.5,
+                                        3,
+                                        2.5
+                                    ],
+                         "type":  "cube",
+                         "locked":  false,
+                         "uuid":  "drip-lbl",
+                         "name":  "leg_bl",
+                         "from":  [
+                                      -3.5,
+                                      0,
+                                      1.5
+                                  ],
+                         "rescale":  false,
+                         "to":  [
+                                    -1.5,
+                                    3,
+                                    3.5
+                                ]
+                     },
+                     {
+                         "box_uv":  true,
+                         "uv_offset":  [
+                                           28,
+                                           0
+                                       ],
+                         "origin":  [
+                                        2.5,
+                                        3,
+                                        2.5
+                                    ],
+                         "type":  "cube",
+                         "locked":  false,
+                         "uuid":  "drip-lbr",
+                         "name":  "leg_br",
+                         "from":  [
+                                      1.5,
+                                      0,
+                                      1.5
+                                  ],
+                         "rescale":  false,
+                         "to":  [
+                                    3.5,
+                                    3,
+                                    3.5
+                                ]
+                     }
+                 ],
+    "visible_box":  [
+                        1,
+                        1,
+                        0
+                    ],
+    "outliner":  [
+                     {
+                         "uuid":  "grp-body",
+                         "name":  "body",
+                         "children":  [
+                                          "drip-base",
+                                          "drip-mid",
+                                          "drip-tip",
+                                          "drip-lfl",
+                                          "drip-lfr",
+                                          "drip-lbl",
+                                          "drip-lbr"
+                                      ],
+                         "export":  true,
+                         "isOpen":  true,
+                         "origin":  [
+                                        0,
+                                        3,
+                                        0
+                                    ]
+                     }
+                 ],
+    "resolution":  {
+                       "height":  32,
+                       "width":  64
+                   },
+    "name":  "living_dripstone",
+    "model_identifier":  "living_dripstone",
+    "variable_placeholders":  ""
+}

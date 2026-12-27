@@ -6,8 +6,9 @@
   "overrides": [
     { "predicate": { "elemental_masonry:infusion": 0.1 }, "model": "elemental_masonry:item/infused_iron_pickaxe_granite" },
     { "predicate": { "elemental_masonry:infusion": 0.2 }, "model": "elemental_masonry:item/infused_iron_pickaxe_sand" },
-    { "predicate": { "elemental_masonry:infusion": 0.3 }, "model": "elemental_masonry:item/infused_iron_pickaxe_ember" },
-    { "predicate": { "elemental_masonry:infusion": 0.4 }, "model": "elemental_masonry:item/infused_iron_pickaxe_glacial" },
-    { "predicate": { "elemental_masonry:infusion": 0.5 }, "model": "elemental_masonry:item/infused_iron_pickaxe_frostfire" }
+    { "predicate": { "elemental_masonry:infusion": 0.3 }, "model": "elemental_masonry:item/infused_iron_pickaxe_cinder" },
+    { "predicate": { "elemental_masonry:infusion": 0.4 }, "model": "elemental_masonry:item/infused_iron_pickaxe_ember" },
+    { "predicate": { "elemental_masonry:infusion": 0.5 }, "model": "elemental_masonry:item/infused_iron_pickaxe_glacial" },
+    { "predicate": { "elemental_masonry:infusion": 0.6 }, "model": "elemental_masonry:item/infused_iron_pickaxe_frostfire" }
   ]
 }

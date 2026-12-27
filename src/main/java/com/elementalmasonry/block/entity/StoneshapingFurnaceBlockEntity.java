@@ -24,6 +24,7 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.Mth;
 import net.minecraft.world.ContainerHelper;
+import net.minecraft.world.Containers;
 import net.minecraft.world.MenuProvider;
 import net.minecraft.world.WorldlyContainer;
 import net.minecraft.world.entity.LivingEntity;
@@ -53,7 +54,8 @@ public class StoneshapingFurnaceBlockEntity extends BlockEntity implements MenuP
 	public static final int SLOT_TOOL_OUT = 5;
 	public static final int SLOT_FUEL = 6;
 	public static final int SLOT_INFUSED_STONE = 7;
-	public static final int SLOT_COUNT = 8;
+	public static final int SLOT_GEODE = 8;
+	public static final int SLOT_COUNT = 9;
 
 	// 1000 = 1 full Lava Bucket; 250 = 2 Coals (25% dashed line); 125 = 1 Coal
 	public static final int MAX_HEAT = 1000;
@@ -88,7 +90,6 @@ public class StoneshapingFurnaceBlockEntity extends BlockEntity implements MenuP
 				case 5 -> StoneshapingFurnaceBlockEntity.this.infuseProgress;
 				case 6 -> INFUSE_TIME;
 				case 7 -> StoneshapingFurnaceBlockEntity.this.activeFusion.ordinal();
-				case 8 -> StoneshapingFurnaceBlockEntity.this.hasTier2Crown() ? 1 : 0;
 				default -> 0;
 			};
 		}
@@ -109,7 +110,7 @@ public class StoneshapingFurnaceBlockEntity extends BlockEntity implements MenuP
 
 		@Override
 		public int getCount() {
-			return 9;
+			return 8;
 		}
 	};
 
@@ -130,6 +131,8 @@ public class StoneshapingFurnaceBlockEntity extends BlockEntity implements MenuP
 		return stack.is(ModItems.GRANITE_SHARD)
 				|| stack.is(ModItems.SAND_ROD)
 				|| stack.is(ModItems.CINDER_SHARD)
+				|| stack.is(ModItems.AEROLITH_SHARD)
+				|| stack.is(ModItems.DRIPSTONE_SHARD)
 				|| stack.is(ModItems.EMBER_SHARD)
 				|| stack.is(ModItems.GLACIAL_SHARD);
 	}
@@ -202,8 +205,28 @@ public class StoneshapingFurnaceBlockEntity extends BlockEntity implements MenuP
 		}
 	}
 
-	public void dispelActiveFusion() {
-		if (this.activeFusion == ElementalFusion.NONE || this.level == null || this.level.isClientSide) {
+	public void dispelActiveFusion(@Nullable Player player) {
+		if (this.level == null || this.level.isClientSide) {
+			return;
+		}
+		ItemStack geode = this.items.get(SLOT_GEODE);
+		if (!geode.isEmpty()) {
+			ItemStack returned = geode.copy();
+			this.items.set(SLOT_GEODE, ItemStack.EMPTY);
+			this.infuseProgress = 0;
+			setChanged();
+			if (player != null) {
+				if (!player.getInventory().add(returned)) {
+					player.drop(returned, false);
+				}
+			} else {
+				Containers.dropItemStack(this.level, this.worldPosition.getX() + 0.5, this.worldPosition.getY() + 0.8, this.worldPosition.getZ() + 0.5, returned);
+			}
+			this.level.playSound(null, this.worldPosition, SoundEvents.ITEM_PICKUP, SoundSource.BLOCKS, 0.7f, 1.0f);
+			return;
+		}
+
+		if (this.activeFusion == ElementalFusion.NONE) {
 			return;
 		}
 		this.activeFusion = ElementalFusion.NONE;
@@ -266,7 +289,8 @@ public class StoneshapingFurnaceBlockEntity extends BlockEntity implements MenuP
 		}
 
 		// 2. Pressure stage: requires 4 of the SAME shard and consumes 1 coal's worth (125) of heat
-		if (be.activeFusion == ElementalFusion.NONE) {
+		//    Skipped if a Filled Geode is already placed in SLOT_GEODE.
+		if (be.activeFusion == ElementalFusion.NONE && be.items.get(SLOT_GEODE).isEmpty()) {
 			ElementalFusion pending = be.peekShardFusion();
 			if (pending != ElementalFusion.NONE && be.heat > 0) {
 				be.pressureProgress++;
@@ -282,30 +306,37 @@ public class StoneshapingFurnaceBlockEntity extends BlockEntity implements MenuP
 				be.pressureProgress = 0;
 				dirty = true;
 			}
+		} else if (be.pressureProgress > 0) {
+			be.pressureProgress = 0;
+			dirty = true;
 		}
 
-		// 3. Infuse stage: consumes 2 coals' worth (250) of heat; Tier 2 fusions require Lava-level heat (> COAL_HEAT_CAP)
-		boolean tier2 = be.hasTier2Crown();
-		boolean hasRequiredHeat = isTier2Fusion(be.activeFusion) ? (be.heat > COAL_HEAT_CAP) : (be.heat > 0);
+		// 3. Infuse stage: uses either active pressured fusion OR a Filled Geode in SLOT_GEODE
+		ElementalFusion effectiveFusion = be.getEffectiveFusion();
+		boolean hasRequiredHeat = isTier2Fusion(effectiveFusion) ? (be.heat > COAL_HEAT_CAP) : (be.heat > 0);
 		ItemStack toolIn = be.items.get(SLOT_TOOL_IN);
 		ItemStack toolOut = be.items.get(SLOT_TOOL_OUT);
-		if (be.activeFusion != ElementalFusion.NONE
-				&& ModToolEffects.isInfusableTool(toolIn, tier2)
+		if (effectiveFusion != ElementalFusion.NONE
+				&& ModToolEffects.isInfusableTool(toolIn)
 				&& toolOut.isEmpty()
 				&& hasRequiredHeat) {
 			be.infuseProgress++;
 			be.heat = Math.max(0, be.heat - 1);
 			if (be.infuseProgress >= INFUSE_TIME) {
-				ItemStack infused = ModToolEffects.applyInfusion(toolIn, be.activeFusion);
+				ItemStack infused = ModToolEffects.applyInfusion(toolIn, effectiveFusion);
 				be.items.set(SLOT_TOOL_OUT, infused);
 				toolIn.shrink(1);
-				be.activeFusion = ElementalFusion.NONE;
+				if (!be.items.get(SLOT_GEODE).isEmpty()) {
+					be.items.get(SLOT_GEODE).shrink(1);
+				} else {
+					be.activeFusion = ElementalFusion.NONE;
+				}
 				be.infuseProgress = 0;
 				toolChanged = true;
 				level.playSound(null, pos, SoundEvents.ANVIL_USE, SoundSource.BLOCKS, 0.65f, 1.35f);
 			}
 			dirty = true;
-		} else if (be.infuseProgress > 0 && (!ModToolEffects.isInfusableTool(toolIn, tier2) || !toolOut.isEmpty())) {
+		} else if (be.infuseProgress > 0 && (effectiveFusion == ElementalFusion.NONE || !ModToolEffects.isInfusableTool(toolIn) || !toolOut.isEmpty())) {
 			be.infuseProgress = 0;
 			dirty = true;
 		}
@@ -336,37 +367,54 @@ public class StoneshapingFurnaceBlockEntity extends BlockEntity implements MenuP
 		}
 	}
 
-	public boolean hasTier2Crown() {
-		return this.level != null && this.level.getBlockState(this.worldPosition.above()).is(com.elementalmasonry.registry.ModBlocks.STONESHAPER_CROWN);
-	}
-
 	private static boolean isTier2Fusion(ElementalFusion fusion) {
 		return fusion == ElementalFusion.EMBER || fusion == ElementalFusion.GLACIAL || fusion == ElementalFusion.FROSTFIRE;
 	}
 
+	public ElementalFusion getEffectiveFusion() {
+		if (this.activeFusion != ElementalFusion.NONE) {
+			return this.activeFusion;
+		}
+		return getFusionFromGeode(this.items.get(SLOT_GEODE));
+	}
+
+	public static ElementalFusion getFusionFromGeode(ItemStack stack) {
+		if (stack.is(ModItems.GRANITE_GEODE)) return ElementalFusion.GRANITE;
+		if (stack.is(ModItems.SAND_GEODE)) return ElementalFusion.SAND;
+		if (stack.is(ModItems.CINDER_GEODE)) return ElementalFusion.CINDER;
+		return ElementalFusion.NONE;
+	}
+
+	public static boolean isFilledGeode(ItemStack stack) {
+		return getFusionFromGeode(stack) != ElementalFusion.NONE;
+	}
+
 	private ElementalFusion peekShardFusion() {
-		boolean tier2 = hasTier2Crown();
 		int granite = 0;
 		int sand = 0;
 		int cinder = 0;
 		int ember = 0;
 		int glacial = 0;
+		int aerolith = 0;
+		int dripstone = 0;
 		for (int i = SLOT_SHARD_0; i <= SLOT_SHARD_3; i++) {
 			ItemStack s = this.items.get(i);
 			if (s.is(ModItems.GRANITE_SHARD)) granite++;
 			else if (s.is(ModItems.SAND_ROD)) sand++;
 			else if (s.is(ModItems.CINDER_SHARD)) cinder++;
+			else if (s.is(ModItems.AEROLITH_SHARD)) aerolith++;
+			else if (s.is(ModItems.DRIPSTONE_SHARD)) dripstone++;
 			else if (s.is(ModItems.EMBER_SHARD)) ember++;
 			else if (s.is(ModItems.GLACIAL_SHARD)) glacial++;
 		}
 		if (granite == 4) return ElementalFusion.GRANITE;
 		if (sand == 4) return ElementalFusion.SAND;
 		if (cinder == 4) return ElementalFusion.CINDER;
-		if (tier2) {
-			if (ember == 4) return ElementalFusion.EMBER;
-			if (glacial == 4) return ElementalFusion.GLACIAL;
-			if (ember == 2 && glacial == 2) return ElementalFusion.FROSTFIRE;
-		}
+		if (aerolith == 4) return ElementalFusion.AEROLITH;
+		if (dripstone == 4) return ElementalFusion.DRIPSTONE;
+		if (ember == 4) return ElementalFusion.EMBER;
+		if (glacial == 4) return ElementalFusion.GLACIAL;
+		if (ember == 2 && glacial == 2) return ElementalFusion.FROSTFIRE;
 		return ElementalFusion.NONE;
 	}
 

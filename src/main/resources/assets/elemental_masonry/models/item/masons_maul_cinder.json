@@ -1,7 +1,0 @@
-{
-  "parent": "minecraft:item/handheld",
-  "textures": {
-    "layer0": "elemental_masonry:item/masons_maul",
-    "layer1": "elemental_masonry:item/overlay_cinder_sword"
-  }
-}

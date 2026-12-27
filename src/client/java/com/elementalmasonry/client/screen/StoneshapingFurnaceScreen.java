@@ -50,7 +50,7 @@ public class StoneshapingFurnaceScreen extends AbstractContainerScreen<Stoneshap
 	protected void init() {
 		super.init();
 		this.dispelButton = Button.builder(Component.literal("x"), btn -> {
-					if (this.menu.getActiveFusion() != ElementalFusion.NONE) {
+					if (hasActiveElement()) {
 						ClientPlayNetworking.send(new ModNetworking.DispelFusionPayload());
 					}
 				})
@@ -59,11 +59,16 @@ public class StoneshapingFurnaceScreen extends AbstractContainerScreen<Stoneshap
 		this.addRenderableWidget(this.dispelButton);
 	}
 
+	private boolean hasActiveElement() {
+		return this.menu.getActiveFusion() != ElementalFusion.NONE
+				|| this.menu.getSlot(StoneshapingFurnaceBlockEntity.SLOT_GEODE).hasItem();
+	}
+
 	@Override
 	protected void containerTick() {
 		super.containerTick();
 		if (this.dispelButton != null) {
-			boolean hasFusion = this.menu.getActiveFusion() != ElementalFusion.NONE;
+			boolean hasFusion = hasActiveElement();
 			this.dispelButton.active = hasFusion;
 			this.dispelButton.visible = hasFusion;
 		}
@@ -109,9 +114,11 @@ public class StoneshapingFurnaceScreen extends AbstractContainerScreen<Stoneshap
 			guiGraphics.fill(x + 139 + dx, y + 63, x + 141 + dx, y + 64, 0xCCFFFFFF);
 		}
 
-		// Non-interactive Elemental Fusion icon
+		// Non-interactive Elemental Fusion icon (only shown when pressured fusion is active and no Geode item occupies the slot)
 		ElementalFusion fusion = this.menu.getActiveFusion();
-		guiGraphics.blit(fusion.getIconTexture(), x + 30, y + 82, 0, 0, 16, 16, 16, 16);
+		if (!this.menu.getSlot(StoneshapingFurnaceBlockEntity.SLOT_GEODE).hasItem()) {
+			guiGraphics.blit(fusion.getIconTexture(), x + 30, y + 82, 0, 0, 16, 16, 16, 16);
+		}
 
 		// Faded ghost hints inside empty Pressure shard slots, Tool input, and Infused Stone catalyst slot
 		long cycle = System.currentTimeMillis() / 1400L;
@@ -136,13 +143,12 @@ public class StoneshapingFurnaceScreen extends AbstractContainerScreen<Stoneshap
 
 		// Show a crisp red 'X' on the Infuse arrow if an unsupported tool tier is inserted
 		ItemStack toolIn = this.menu.getSlot(StoneshapingFurnaceBlockEntity.SLOT_TOOL_IN).getItem();
-		if (!toolIn.isEmpty() && !ModToolEffects.isInfusableTool(toolIn, this.menu.hasTier2Crown())) {
+		if (!toolIn.isEmpty() && !ModToolEffects.isInfusableTool(toolIn)) {
 			drawRedX(guiGraphics, x + 83, y + 58);
 		}
 	}
 
 	private boolean hasInvalidShardMix() {
-		boolean tier2 = this.menu.hasTier2Crown();
 		int granite = 0;
 		int sand = 0;
 		int cinder = 0;
@@ -154,8 +160,8 @@ public class StoneshapingFurnaceScreen extends AbstractContainerScreen<Stoneshap
 			if (s.is(ModItems.GRANITE_SHARD)) granite++;
 			else if (s.is(ModItems.SAND_ROD)) sand++;
 			else if (s.is(ModItems.CINDER_SHARD)) cinder++;
-			else if (tier2 && s.is(ModItems.EMBER_SHARD)) ember++;
-			else if (tier2 && s.is(ModItems.GLACIAL_SHARD)) glacial++;
+			else if (s.is(ModItems.EMBER_SHARD)) ember++;
+			else if (s.is(ModItems.GLACIAL_SHARD)) glacial++;
 			else if (!s.isEmpty()) other++;
 		}
 		int tier1Kinds = (granite > 0 ? 1 : 0) + (sand > 0 ? 1 : 0) + (cinder > 0 ? 1 : 0);
@@ -199,7 +205,8 @@ public class StoneshapingFurnaceScreen extends AbstractContainerScreen<Stoneshap
 			), mouseX, mouseY);
 		}
 
-		if (isHovering(28, 80, 20, 20, mouseX, mouseY)) {
+		boolean hasGeode = this.menu.getSlot(StoneshapingFurnaceBlockEntity.SLOT_GEODE).hasItem();
+		if (!hasGeode && isHovering(28, 80, 20, 20, mouseX, mouseY)) {
 			ElementalFusion fusion = this.menu.getActiveFusion();
 			guiGraphics.renderComponentTooltip(this.font, List.of(
 					Component.literal("Elemental Fusion: ").append(fusion.getBadgeComponent())
@@ -208,7 +215,7 @@ public class StoneshapingFurnaceScreen extends AbstractContainerScreen<Stoneshap
 
 		if (this.dispelButton != null && this.dispelButton.visible && this.dispelButton.isHovered()) {
 			guiGraphics.renderComponentTooltip(this.font, List.of(
-					Component.literal("Dispel Fusion")
+					Component.literal(hasGeode ? "Eject Geode" : "Dispel Fusion")
 			), mouseX, mouseY);
 		}
 	}

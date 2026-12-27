@@ -2,8 +2,8 @@
 	"schemaVersion": 1,
 	"id": "elemental_masonry",
 	"version": "${version}",
-	"name": "Elemental Masonry",
-	"description": "Stoneworking, elemental rocks, and elementals for Minecraft 1.21.1.",
+	"name": "Elemental Mastery: Stone",
+	"description": "Elemental shamanism, stoneworking, living stones, and elementals for Minecraft 1.21.1.",
 	"authors": [
 		"Miguel Rodrigues"
 	],

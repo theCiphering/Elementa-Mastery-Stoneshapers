@@ -1,0 +1,34 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "side": "elemental_masonry:block/uncarved_totem_side",
+    "top": "elemental_masonry:block/uncarved_totem_top",
+    "particle": "elemental_masonry:block/uncarved_totem_side"
+  },
+  "elements": [
+    {
+      "from": [2, 0, 2],
+      "to": [14, 3, 14],
+      "faces": {
+        "north": { "texture": "#side", "uv": [2, 13, 14, 16] },
+        "south": { "texture": "#side", "uv": [2, 13, 14, 16] },
+        "east":  { "texture": "#side", "uv": [2, 13, 14, 16] },
+        "west":  { "texture": "#side", "uv": [2, 13, 14, 16] },
+        "up":    { "texture": "#top",  "uv": [2, 2, 14, 14] },
+        "down":  { "texture": "#top",  "uv": [2, 2, 14, 14] }
+      }
+    },
+    {
+      "from": [3, 3, 3],
+      "to": [13, 16, 13],
+      "faces": {
+        "north": { "texture": "#side", "uv": [3, 0, 13, 13] },
+        "south": { "texture": "#side", "uv": [3, 0, 13, 13] },
+        "east":  { "texture": "#side", "uv": [3, 0, 13, 13] },
+        "west":  { "texture": "#side", "uv": [3, 0, 13, 13] },
+        "up":    { "texture": "#top",  "uv": [3, 3, 13, 13] },
+        "down":  { "texture": "#top",  "uv": [3, 3, 13, 13] }
+      }
+    }
+  ]
+}

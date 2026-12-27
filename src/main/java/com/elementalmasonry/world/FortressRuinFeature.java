@@ -97,19 +97,11 @@ public class FortressRuinFeature extends Feature<NoneFeatureConfiguration> {
 			buildTower(level, origin.offset(c[0], 0, c[1]), 2, 9, true, rand);
 		}
 
-		// 3. Tall central keep spire (7x7 at dx=-3..3, dz=-5..1, height 14, overhanging parapet + red banner)
+		// 3. Tall central keep spire (7x7 at dx=-3..3, dz=-5..1, height 14, overhanging parapet)
 		buildTower(level, origin.offset(0, 0, -2), 3, 14, false, rand);
 		// Keep doorway on south face (dx=0, dz=1)
 		for (int dy = 0; dy <= 2; dy++) {
 			level.setBlock(origin.offset(0, dy, 1), Blocks.AIR.defaultBlockState(), 2);
-		}
-		// Red flag on top of central keep
-		for (int dy = 15; dy <= 19; dy++) {
-			level.setBlock(origin.offset(0, dy, -2), Blocks.OAK_FENCE.defaultBlockState(), 2);
-		}
-		for (int fx = 1; fx <= 4; fx++) {
-			level.setBlock(origin.offset(fx, 18, -2), Blocks.RED_WOOL.defaultBlockState(), 2);
-			level.setBlock(origin.offset(fx, 19, -2), Blocks.RED_WOOL.defaultBlockState(), 2);
 		}
 
 		// 4. Two loot chests inside the central keep

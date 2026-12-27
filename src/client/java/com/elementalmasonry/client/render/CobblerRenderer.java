@@ -30,7 +30,8 @@ public class CobblerRenderer extends MobRenderer<CobblerEntity, CobblerModel> {
 
 	@Override
 	protected void scale(CobblerEntity entity, PoseStack poseStack, float partialTick) {
-		poseStack.scale(COMPACT_SCALE, COMPACT_SCALE, COMPACT_SCALE);
+		float scale = entity.isBaby() ? COMPACT_SCALE * 0.58f : COMPACT_SCALE;
+		poseStack.scale(scale, scale, scale);
 	}
 
 	@Override

@@ -1,9 +1,11 @@
 package com.elementalmasonry.registry;
 
 import com.elementalmasonry.ElementalMasonry;
-import com.elementalmasonry.block.StoneshaperCrownBlock;
+import com.elementalmasonry.block.GeodeFillerBlock;
+import com.elementalmasonry.block.ShamanTotemBlock;
 import com.elementalmasonry.block.StoneshapingChimneyBlock;
 import com.elementalmasonry.block.StoneshapingFurnaceBaseBlock;
+import com.elementalmasonry.block.UncarvedTotemBlock;
 import net.fabricmc.fabric.api.itemgroup.v1.ItemGroupEvents;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -15,6 +17,7 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.MapColor;
+import net.minecraft.world.level.material.PushReaction;
 
 public final class ModBlocks {
 	public static final Block EMBERSTONE = registerBlock(
@@ -51,12 +54,35 @@ public final class ModBlocks {
 			new Item.Properties()
 	);
 
-	public static final Block STONESHAPER_CROWN = registerBlock(
-			"stoneshaper_crown",
-			new StoneshaperCrownBlock(
-					BlockBehaviour.Properties.ofFullCopy(Blocks.IRON_BLOCK)
-							.mapColor(MapColor.METAL)
-							.strength(4.0f, 8.0f)
+	public static final Block SHAMAN_TOTEM = registerBlock(
+			"shaman_totem",
+			new ShamanTotemBlock(
+					BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_LOG)
+							.mapColor(MapColor.WOOD)
+							.strength(2.5f, 4.0f)
+							.pushReaction(PushReaction.BLOCK)
+							.noOcclusion()
+			),
+			new Item.Properties().rarity(Rarity.UNCOMMON)
+	);
+
+	public static final Block UNCARVED_TOTEM = registerBlock(
+			"uncarved_totem",
+			new UncarvedTotemBlock(
+					BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_LOG)
+							.mapColor(MapColor.WOOD)
+							.strength(2.0f, 3.0f)
+							.noOcclusion()
+			),
+			new Item.Properties()
+	);
+
+	public static final Block GEODE_FILLER = registerBlock(
+			"geode_filler",
+			new GeodeFillerBlock(
+					BlockBehaviour.Properties.ofFullCopy(Blocks.COBBLED_DEEPSLATE)
+							.mapColor(MapColor.DEEPSLATE)
+							.strength(2.5f, 5.0f)
 							.noOcclusion()
 			),
 			new Item.Properties()
@@ -96,6 +122,9 @@ public final class ModBlocks {
 		ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.FUNCTIONAL_BLOCKS).register(entries -> {
 			entries.accept(STONESHAPING_FURNACE_BASE);
 			entries.accept(STONESHAPING_CHIMNEY);
+			entries.accept(GEODE_FILLER);
+			entries.accept(UNCARVED_TOTEM);
+			entries.accept(SHAMAN_TOTEM);
 		});
 	}
 }

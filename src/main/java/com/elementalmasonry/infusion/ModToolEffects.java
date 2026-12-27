@@ -1,5 +1,6 @@
 package com.elementalmasonry.infusion;
 
+import com.elementalmasonry.ElementalMasonry;
 import com.elementalmasonry.registry.ModDataComponents;
 import com.elementalmasonry.registry.ModEffects;
 import net.fabricmc.fabric.api.event.player.AttackEntityCallback;
@@ -12,7 +13,11 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.entity.EquipmentSlotGroup;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.ai.attributes.AttributeModifier;
+import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.item.component.ItemAttributeModifiers;
 import net.minecraft.world.item.DiggerItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -35,10 +40,6 @@ public final class ModToolEffects {
 	}
 
 	public static boolean isInfusableTool(ItemStack stack) {
-		return isInfusableTool(stack, false);
-	}
-
-	public static boolean isInfusableTool(ItemStack stack, boolean tier2) {
 		if (stack.isEmpty() || stack.isEnchanted() || getInfusion(stack) != ElementalFusion.NONE) {
 			return false;
 		}
@@ -47,7 +48,7 @@ public final class ModToolEffects {
 			return false;
 		}
 		Tier tier = tiered.getTier();
-		if (tier == Tiers.IRON || tier == Tiers.GOLD || (tier2 && tier == Tiers.DIAMOND)) {
+		if (tier == Tiers.IRON || tier == Tiers.GOLD) {
 			return true;
 		}
 		String path = BuiltInRegistries.ITEM.getKey(item).getPath();
@@ -65,6 +66,19 @@ public final class ModToolEffects {
 		}
 		ItemStack result = inputTool.copyWithCount(1);
 		result.set(ModDataComponents.ELEMENTAL_INFUSION, fusion);
+		if (fusion == ElementalFusion.AEROLITH) {
+			ItemAttributeModifiers existing = result.getOrDefault(DataComponents.ATTRIBUTE_MODIFIERS, ItemAttributeModifiers.EMPTY);
+			ItemAttributeModifiers updated = existing.withModifierAdded(
+					Attributes.ATTACK_SPEED,
+					new AttributeModifier(
+							ElementalMasonry.id("aerolith_swing_speed"),
+							0.8,
+							AttributeModifier.Operation.ADD_VALUE
+					),
+					EquipmentSlotGroup.MAINHAND
+			);
+			result.set(DataComponents.ATTRIBUTE_MODIFIERS, updated);
+		}
 		if (fusion == ElementalFusion.GRANITE) {
 			int baseMax = result.getMaxDamage();
 			if (baseMax > 0) {
@@ -129,6 +143,13 @@ public final class ModToolEffects {
 					serverLevel.sendParticles(ParticleTypes.SNOWFLAKE,
 							target.getX(), target.getY() + target.getBbHeight() * 0.5, target.getZ(),
 							8, 0.25, 0.25, 0.25, 0.04);
+				}
+				case DRIPSTONE -> {
+					target.hurt(world.damageSources().magic(), 1.5f);
+					serverLevel.sendParticles(
+							new BlockParticleOption(ParticleTypes.FALLING_DUST, Blocks.DRIPSTONE_BLOCK.defaultBlockState()),
+							target.getX(), target.getY() + target.getBbHeight() * 0.5, target.getZ(),
+							8, 0.2, 0.2, 0.2, 0.04);
 				}
 				default -> {}
 			}

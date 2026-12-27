@@ -6,8 +6,9 @@
   "overrides": [
     { "predicate": { "elemental_masonry:infusion": 0.1 }, "model": "elemental_masonry:item/infused_golden_sword_granite" },
     { "predicate": { "elemental_masonry:infusion": 0.2 }, "model": "elemental_masonry:item/infused_golden_sword_sand" },
-    { "predicate": { "elemental_masonry:infusion": 0.3 }, "model": "elemental_masonry:item/infused_golden_sword_ember" },
-    { "predicate": { "elemental_masonry:infusion": 0.4 }, "model": "elemental_masonry:item/infused_golden_sword_glacial" },
-    { "predicate": { "elemental_masonry:infusion": 0.5 }, "model": "elemental_masonry:item/infused_golden_sword_frostfire" }
+    { "predicate": { "elemental_masonry:infusion": 0.3 }, "model": "elemental_masonry:item/infused_golden_sword_cinder" },
+    { "predicate": { "elemental_masonry:infusion": 0.4 }, "model": "elemental_masonry:item/infused_golden_sword_ember" },
+    { "predicate": { "elemental_masonry:infusion": 0.5 }, "model": "elemental_masonry:item/infused_golden_sword_glacial" },
+    { "predicate": { "elemental_masonry:infusion": 0.6 }, "model": "elemental_masonry:item/infused_golden_sword_frostfire" }
   ]
 }

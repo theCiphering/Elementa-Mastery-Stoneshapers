@@ -1,5 +1,7 @@
 package com.elementalmasonry.entity;
 
+import com.elementalmasonry.shaman.TotemBindable;
+import com.elementalmasonry.shaman.TotemElement;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.syncher.EntityDataAccessor;
@@ -30,9 +32,10 @@ import net.minecraft.world.level.block.state.BlockState;
 import java.util.EnumSet;
 import java.util.List;
 
-public class LivingCinderEntity extends PathfinderMob {
+public class LivingCinderEntity extends PathfinderMob implements TotemBindable {
 	private static final EntityDataAccessor<Integer> DATA_ORB_COOLDOWN =
 			SynchedEntityData.defineId(LivingCinderEntity.class, EntityDataSerializers.INT);
+	private AttractToTotemGoal attractToTotemGoal;
 
 	public LivingCinderEntity(EntityType<? extends PathfinderMob> entityType, Level level) {
 		super(entityType, level);
@@ -66,7 +69,9 @@ public class LivingCinderEntity extends PathfinderMob {
 
 	@Override
 	protected void registerGoals() {
+		this.attractToTotemGoal = new AttractToTotemGoal(this, 1.15);
 		this.goalSelector.addGoal(0, new FloatGoal(this));
+		this.goalSelector.addGoal(0, this.attractToTotemGoal);
 		this.goalSelector.addGoal(1, new CinderFlameBurstGoal(this));
 		this.goalSelector.addGoal(2, new CinderMagmaFusionGoal(this));
 		this.goalSelector.addGoal(3, new net.minecraft.world.entity.ai.goal.TemptGoal(this, 0.85, stack -> stack.is(net.minecraft.world.item.Items.BLAZE_ROD), false));
@@ -75,6 +80,13 @@ public class LivingCinderEntity extends PathfinderMob {
 		this.goalSelector.addGoal(4, new RandomLookAroundGoal(this));
 
 		this.targetSelector.addGoal(1, new HurtByTargetGoal(this).setAlertOthers());
+	}
+
+	@Override
+	public void elementalMasonry$compelToTotem(BlockPos totemPos, TotemElement targetElement) {
+		if (this.attractToTotemGoal != null) {
+			this.attractToTotemGoal.compelTo(totemPos, targetElement);
+		}
 	}
 
 	@Override

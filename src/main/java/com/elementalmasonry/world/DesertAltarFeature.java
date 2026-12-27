@@ -79,6 +79,7 @@ public class DesertAltarFeature extends Feature<NoneFeatureConfiguration> {
 		SandstoneSentinelEntity sentinel = ModEntities.SANDSTONE_SENTINEL.create(level.getLevel());
 		if (sentinel != null) {
 			sentinel.moveTo(origin.getX() + 0.5, origin.getY(), origin.getZ() + 3.5, 180.0f, 0.0f);
+			sentinel.setGuardOrigin(origin);
 			sentinel.setPersistenceRequired();
 			level.addFreshEntity(sentinel);
 		}

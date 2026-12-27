@@ -1,14 +1,21 @@
 package com.elementalmasonry.entity;
 
 import com.elementalmasonry.registry.ModItems;
+import com.elementalmasonry.shaman.TotemBindable;
+import com.elementalmasonry.shaman.TotemElement;
+import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.BlockParticleOption;
 import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResult;
 import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
@@ -16,6 +23,7 @@ import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.ai.goal.FloatGoal;
 import net.minecraft.world.entity.ai.goal.LookAtPlayerGoal;
+import net.minecraft.world.entity.ai.goal.MoveTowardsRestrictionGoal;
 import net.minecraft.world.entity.ai.goal.RandomLookAroundGoal;
 import net.minecraft.world.entity.ai.goal.RangedAttackGoal;
 import net.minecraft.world.entity.ai.goal.WaterAvoidingRandomStrollGoal;
@@ -24,18 +32,51 @@ import net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal;
 import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.entity.monster.RangedAttackMob;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.phys.Vec3;
+import org.jetbrains.annotations.Nullable;
 
-public class SandstoneSentinelEntity extends Monster implements RangedAttackMob {
+public class SandstoneSentinelEntity extends Monster implements RangedAttackMob, TotemBindable {
 	private static final EntityDataAccessor<Integer> DATA_MISSING_RODS =
 			SynchedEntityData.defineId(SandstoneSentinelEntity.class, EntityDataSerializers.INT);
 
+	private static final int GUARD_RADIUS = 7;
+
 	private int rematerializeTimer;
+	@Nullable
+	private BlockPos guardOrigin;
+	private AttractToTotemGoal attractToTotemGoal;
 
 	public SandstoneSentinelEntity(EntityType<? extends Monster> entityType, Level level) {
 		super(entityType, level);
+	}
+
+	public void setGuardOrigin(BlockPos pos) {
+		this.guardOrigin = pos.immutable();
+		this.restrictTo(this.guardOrigin, GUARD_RADIUS);
+	}
+
+	@Override
+	public void addAdditionalSaveData(CompoundTag tag) {
+		super.addAdditionalSaveData(tag);
+		tag.putInt("MissingRods", getMissingRods());
+		if (this.guardOrigin != null) {
+			tag.putInt("GuardX", this.guardOrigin.getX());
+			tag.putInt("GuardY", this.guardOrigin.getY());
+			tag.putInt("GuardZ", this.guardOrigin.getZ());
+		}
+	}
+
+	@Override
+	public void readAdditionalSaveData(CompoundTag tag) {
+		super.readAdditionalSaveData(tag);
+		if (tag.contains("MissingRods")) {
+			setMissingRods(tag.getInt("MissingRods"));
+		}
+		if (tag.contains("GuardX") && tag.contains("GuardY") && tag.contains("GuardZ")) {
+			setGuardOrigin(new BlockPos(tag.getInt("GuardX"), tag.getInt("GuardY"), tag.getInt("GuardZ")));
+		}
 	}
 
 	@Override
@@ -46,14 +87,60 @@ public class SandstoneSentinelEntity extends Monster implements RangedAttackMob 
 
 	@Override
 	protected void registerGoals() {
+		this.attractToTotemGoal = new AttractToTotemGoal(this, 1.15);
 		this.goalSelector.addGoal(0, new FloatGoal(this));
+		this.goalSelector.addGoal(0, this.attractToTotemGoal);
 		this.goalSelector.addGoal(1, new RangedAttackGoal(this, 1.0, 40, 14.0f));
-		this.goalSelector.addGoal(2, new WaterAvoidingRandomStrollGoal(this, 0.85));
-		this.goalSelector.addGoal(3, new LookAtPlayerGoal(this, Player.class, 8.0f));
-		this.goalSelector.addGoal(4, new RandomLookAroundGoal(this));
+		this.goalSelector.addGoal(2, new MoveTowardsRestrictionGoal(this, 0.95));
+		this.goalSelector.addGoal(3, new WaterAvoidingRandomStrollGoal(this, 0.85));
+		this.goalSelector.addGoal(4, new LookAtPlayerGoal(this, Player.class, 8.0f));
+		this.goalSelector.addGoal(5, new RandomLookAroundGoal(this));
 
 		this.targetSelector.addGoal(1, new HurtByTargetGoal(this));
 		this.targetSelector.addGoal(2, new NearestAttackableTargetGoal<>(this, Player.class, true));
+	}
+
+	@Override
+	public void elementalMasonry$compelToTotem(BlockPos totemPos, TotemElement targetElement) {
+		if (this.attractToTotemGoal != null) {
+			this.attractToTotemGoal.compelTo(totemPos, targetElement);
+		}
+	}
+
+	public boolean isDepleted() {
+		return getMissingRods() >= 12;
+	}
+
+	@Override
+	public boolean canAttack(LivingEntity target) {
+		return !isDepleted() && !this.isPassenger() && super.canAttack(target);
+	}
+
+	@Override
+	public boolean isPushable() {
+		return !this.isPassenger() && super.isPushable();
+	}
+
+	@Override
+	protected InteractionResult mobInteract(Player player, InteractionHand hand) {
+		if (isDepleted() && !this.isPassenger() && player.getFirstPassenger() == null) {
+			if (!this.level().isClientSide) {
+				this.setTarget(null);
+				this.getNavigation().stop();
+				this.startRiding(player, true);
+				this.playSound(SoundEvents.SAND_PLACE, 0.9f, 1.35f);
+			}
+			return InteractionResult.sidedSuccess(this.level().isClientSide);
+		}
+		return super.mobInteract(player, hand);
+	}
+
+	@Override
+	public Vec3 getVehicleAttachmentPoint(Entity vehicle) {
+		if (vehicle instanceof Player) {
+			return new Vec3(0.0, -0.05, 0.0);
+		}
+		return super.getVehicleAttachmentPoint(vehicle);
 	}
 
 	public int getMissingRods() {
@@ -90,6 +177,9 @@ public class SandstoneSentinelEntity extends Monster implements RangedAttackMob 
 		if (!this.level().isClientSide) {
 			if (missing >= 12) {
 				this.getNavigation().stop();
+				this.setTarget(null);
+			} else if (this.guardOrigin != null && this.getTarget() != null
+					&& this.getTarget().blockPosition().distSqr(this.guardOrigin) > 18 * 18) {
 				this.setTarget(null);
 			}
 		} else if (this.random.nextInt(7) == 0) {
