@@ -268,7 +268,8 @@ public class ShamanTotemBlockEntity extends BlockEntity {
 					if (level.getBlockState(belowPos).isAir()) {
 						BlockState spike = Blocks.POINTED_DRIPSTONE.defaultBlockState()
 								.setValue(net.minecraft.world.level.block.PointedDripstoneBlock.TIP_DIRECTION, net.minecraft.core.Direction.DOWN);
-						net.minecraft.world.entity.item.FallingBlockEntity.fall(level, belowPos, spike);
+						var falling = net.minecraft.world.entity.item.FallingBlockEntity.fall(level, belowPos, spike);
+						falling.dropItem = false;
 						break;
 					}
 				}

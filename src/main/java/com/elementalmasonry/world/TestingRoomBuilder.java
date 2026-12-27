@@ -606,6 +606,8 @@ public final class TestingRoomBuilder {
 			c1.setItem(s++, new ItemStack(ModItems.GRANELING_SPAWN_EGG, 16));
 			c1.setItem(s++, new ItemStack(ModItems.SANDSTONE_SENTINEL_SPAWN_EGG, 16));
 			c1.setItem(s++, new ItemStack(ModItems.LIVING_CINDER_SPAWN_EGG, 16));
+			c1.setItem(s++, new ItemStack(ModItems.LIVING_AEROLITH_SPAWN_EGG, 16));
+			c1.setItem(s++, new ItemStack(ModItems.LIVING_DRIPSTONE_SPAWN_EGG, 16));
 			c1.setItem(s++, new ItemStack(ModItems.EMBERSTONE_ELEMENTAL_SPAWN_EGG, 16));
 			c1.setItem(s++, new ItemStack(ModItems.TAIGASTONE_ELEMENTAL_SPAWN_EGG, 16));
 			c1.setItem(s++, new ItemStack(ModItems.RAGING_MAGMA_SPAWN_EGG, 16));
@@ -623,6 +625,11 @@ public final class TestingRoomBuilder {
 			c2.setItem(s++, new ItemStack(ModItems.CRUDE_HOLLOW_GEODE, 8));
 			c2.setItem(s++, new ItemStack(ModItems.POLISHED_HOLLOW_GEODE, 8));
 			c2.setItem(s++, new ItemStack(ModItems.GILDED_HOLLOW_GEODE, 8));
+			c2.setItem(s++, new ItemStack(ModItems.GRANITE_GEODE, 4));
+			c2.setItem(s++, new ItemStack(ModItems.SAND_GEODE, 4));
+			c2.setItem(s++, new ItemStack(ModItems.CINDER_GEODE, 4));
+			c2.setItem(s++, new ItemStack(ModItems.AEROLITH_GEODE, 4));
+			c2.setItem(s++, new ItemStack(ModItems.DRIPSTONE_GEODE, 4));
 			c2.setItem(s++, new ItemStack(Items.COPPER_INGOT, 64));
 			c2.setItem(s++, new ItemStack(Items.OAK_LOG, 64));
 			c2.setItem(s++, new ItemStack(Items.EMERALD, 64));
@@ -643,6 +650,8 @@ public final class TestingRoomBuilder {
 			c1.setItem(s++, new ItemStack(ModItems.GRANITE_SHARD, 64));
 			c1.setItem(s++, new ItemStack(ModItems.SAND_ROD, 64));
 			c1.setItem(s++, new ItemStack(ModItems.CINDER_SHARD, 64));
+			c1.setItem(s++, new ItemStack(ModItems.AEROLITH_SHARD, 64));
+			c1.setItem(s++, new ItemStack(ModItems.DRIPSTONE_SHARD, 64));
 			c1.setItem(s++, new ItemStack(ModItems.EMBER_SHARD, 64));
 			c1.setItem(s++, new ItemStack(ModItems.GLACIAL_SHARD, 64));
 			c1.setItem(s++, new ItemStack(ModItems.RESONANT_BELL, 4));
