@@ -23,6 +23,10 @@
     "element=tremors,facing=north":    { "model": "elemental_masonry:block/shaman_totem_tremors" },
     "element=tremors,facing=east":     { "model": "elemental_masonry:block/shaman_totem_tremors", "y": 90 },
     "element=tremors,facing=south":    { "model": "elemental_masonry:block/shaman_totem_tremors", "y": 180 },
-    "element=tremors,facing=west":     { "model": "elemental_masonry:block/shaman_totem_tremors", "y": 270 }
+    "element=tremors,facing=west":     { "model": "elemental_masonry:block/shaman_totem_tremors", "y": 270 },
+    "element=bulwark,facing=north":    { "model": "elemental_masonry:block/shaman_totem_bulwark" },
+    "element=bulwark,facing=east":     { "model": "elemental_masonry:block/shaman_totem_bulwark", "y": 90 },
+    "element=bulwark,facing=south":    { "model": "elemental_masonry:block/shaman_totem_bulwark", "y": 180 },
+    "element=bulwark,facing=west":     { "model": "elemental_masonry:block/shaman_totem_bulwark", "y": 270 }
   }
 }

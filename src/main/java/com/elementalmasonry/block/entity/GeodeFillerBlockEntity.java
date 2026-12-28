@@ -84,6 +84,9 @@ public class GeodeFillerBlockEntity extends BlockEntity {
 		if (shard.is(ModItems.DRIPSTONE_SHARD)) {
 			return ModItems.DRIPSTONE_GEODE;
 		}
+		if (shard.is(ModItems.PHALANX_SHARD)) {
+			return ModItems.PHALANX_GEODE;
+		}
 		return null;
 	}
 

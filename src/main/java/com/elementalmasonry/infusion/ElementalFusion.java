@@ -19,7 +19,8 @@ public enum ElementalFusion implements StringRepresentable {
 	GLACIAL("glacial", "Glacial Infused", ChatFormatting.AQUA, "fusion_glacial", 0.5f),
 	FROSTFIRE("frostfire", "Frostfire Infused", ChatFormatting.LIGHT_PURPLE, "fusion_frostfire", 0.6f),
 	AEROLITH("aerolith", "Aerolith Infused", ChatFormatting.AQUA, "fusion_aerolith", 0.7f),
-	DRIPSTONE("dripstone", "Dripstone Infused", ChatFormatting.GOLD, "fusion_dripstone", 0.8f);
+	DRIPSTONE("dripstone", "Dripstone Infused", ChatFormatting.GOLD, "fusion_dripstone", 0.8f),
+	PHALANX("phalanx", "Phalanx Infused", ChatFormatting.GRAY, "fusion_phalanx", 0.9f);
 
 	public static final Codec<ElementalFusion> CODEC = StringRepresentable.fromEnum(ElementalFusion::values);
 	public static final StreamCodec<ByteBuf, ElementalFusion> STREAM_CODEC =

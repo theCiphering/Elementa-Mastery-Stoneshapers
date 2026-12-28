@@ -20,6 +20,10 @@
     {
       "predicate": { "elemental_masonry:totem_element": 0.5 },
       "model": "elemental_masonry:block/shaman_totem_tremors"
+    },
+    {
+      "predicate": { "elemental_masonry:totem_element": 0.6 },
+      "model": "elemental_masonry:block/shaman_totem_bulwark"
     }
   ]
 }

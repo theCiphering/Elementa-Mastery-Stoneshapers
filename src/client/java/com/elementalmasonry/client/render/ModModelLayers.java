@@ -8,6 +8,8 @@ public final class ModModelLayers {
 			new ModelLayerLocation(ElementalMasonry.id("living_aerolith"), "main");
 	public static final ModelLayerLocation LIVING_DRIPSTONE =
 			new ModelLayerLocation(ElementalMasonry.id("living_dripstone"), "main");
+	public static final ModelLayerLocation LIVING_PHALANX =
+			new ModelLayerLocation(ElementalMasonry.id("living_phalanx"), "main");
 	public static final ModelLayerLocation GRANELING =
 			new ModelLayerLocation(ElementalMasonry.id("graneling"), "main");
 	public static final ModelLayerLocation SANDSTONE_SENTINEL =

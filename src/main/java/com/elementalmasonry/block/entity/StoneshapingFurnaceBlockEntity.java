@@ -133,6 +133,7 @@ public class StoneshapingFurnaceBlockEntity extends BlockEntity implements MenuP
 				|| stack.is(ModItems.CINDER_SHARD)
 				|| stack.is(ModItems.AEROLITH_SHARD)
 				|| stack.is(ModItems.DRIPSTONE_SHARD)
+				|| stack.is(ModItems.PHALANX_SHARD)
 				|| stack.is(ModItems.EMBER_SHARD)
 				|| stack.is(ModItems.GLACIAL_SHARD);
 	}
@@ -397,6 +398,7 @@ public class StoneshapingFurnaceBlockEntity extends BlockEntity implements MenuP
 		int glacial = 0;
 		int aerolith = 0;
 		int dripstone = 0;
+		int phalanx = 0;
 		for (int i = SLOT_SHARD_0; i <= SLOT_SHARD_3; i++) {
 			ItemStack s = this.items.get(i);
 			if (s.is(ModItems.GRANITE_SHARD)) granite++;
@@ -404,6 +406,7 @@ public class StoneshapingFurnaceBlockEntity extends BlockEntity implements MenuP
 			else if (s.is(ModItems.CINDER_SHARD)) cinder++;
 			else if (s.is(ModItems.AEROLITH_SHARD)) aerolith++;
 			else if (s.is(ModItems.DRIPSTONE_SHARD)) dripstone++;
+			else if (s.is(ModItems.PHALANX_SHARD)) phalanx++;
 			else if (s.is(ModItems.EMBER_SHARD)) ember++;
 			else if (s.is(ModItems.GLACIAL_SHARD)) glacial++;
 		}
@@ -412,6 +415,7 @@ public class StoneshapingFurnaceBlockEntity extends BlockEntity implements MenuP
 		if (cinder == 4) return ElementalFusion.CINDER;
 		if (aerolith == 4) return ElementalFusion.AEROLITH;
 		if (dripstone == 4) return ElementalFusion.DRIPSTONE;
+		if (phalanx == 4) return ElementalFusion.PHALANX;
 		if (ember == 4) return ElementalFusion.EMBER;
 		if (glacial == 4) return ElementalFusion.GLACIAL;
 		if (ember == 2 && glacial == 2) return ElementalFusion.FROSTFIRE;

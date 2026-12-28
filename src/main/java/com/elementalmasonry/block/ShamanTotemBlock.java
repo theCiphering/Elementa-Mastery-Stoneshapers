@@ -134,6 +134,9 @@ public class ShamanTotemBlock extends BaseEntityBlock {
 		if (stack.is(ModItems.DRIPSTONE_SHARD) || stack.is(ModItems.DRIPSTONE_GEODE)) {
 			return TotemElement.TREMORS;
 		}
+		if (stack.is(ModItems.PHALANX_SHARD) || stack.is(ModItems.PHALANX_GEODE)) {
+			return TotemElement.BULWARK;
+		}
 		return TotemElement.NONE;
 	}
 

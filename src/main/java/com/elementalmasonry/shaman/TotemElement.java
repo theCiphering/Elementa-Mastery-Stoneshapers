@@ -18,7 +18,8 @@ public enum TotemElement implements StringRepresentable {
 	IGNITION("ignition", "Totem of Ignition", ChatFormatting.RED),
 	EXHAUSTION("exhaustion", "Totem of Exhaustion", ChatFormatting.YELLOW),
 	LEVITY("levity", "Totem of Levity", ChatFormatting.AQUA),
-	TREMORS("tremors", "Totem of Tremors", ChatFormatting.GOLD);
+	TREMORS("tremors", "Totem of Tremors", ChatFormatting.GOLD),
+	BULWARK("bulwark", "Totem of Bulwark", ChatFormatting.GRAY);
 
 	public static final int MAX_DURATION_TICKS = 5 * 60 * 60 * 20; // 5 hours = 360,000 ticks
 

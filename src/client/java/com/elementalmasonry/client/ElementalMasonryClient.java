@@ -6,8 +6,10 @@ import com.elementalmasonry.client.model.EmberstoneElementalModel;
 import com.elementalmasonry.client.model.GranelingModel;
 import com.elementalmasonry.client.model.LivingAerolithModel;
 import com.elementalmasonry.client.model.LivingDripstoneModel;
+import com.elementalmasonry.client.model.LivingPhalanxModel;
 import com.elementalmasonry.client.render.LivingAerolithRenderer;
 import com.elementalmasonry.client.render.LivingDripstoneRenderer;
+import com.elementalmasonry.client.render.LivingPhalanxRenderer;
 import com.elementalmasonry.client.model.SandstoneSentinelModel;
 import com.elementalmasonry.client.model.ShamanAccessoriesModel;
 import com.elementalmasonry.client.model.StoneshaperMerchantPackModel;
@@ -88,6 +90,9 @@ public class ElementalMasonryClient implements ClientModInitializer {
 		EntityRendererRegistry.register(ModEntities.LIVING_DRIPSTONE, LivingDripstoneRenderer::new);
 		net.fabricmc.fabric.api.client.rendering.v1.EntityModelLayerRegistry.registerModelLayer(
 				ModModelLayers.LIVING_DRIPSTONE, LivingDripstoneModel::createBodyLayer);
+		EntityRendererRegistry.register(ModEntities.LIVING_PHALANX, LivingPhalanxRenderer::new);
+		net.fabricmc.fabric.api.client.rendering.v1.EntityModelLayerRegistry.registerModelLayer(
+				ModModelLayers.LIVING_PHALANX, LivingPhalanxModel::createBodyLayer);
 		EntityRendererRegistry.register(ModEntities.GRANELING, GranelingRenderer::new);
 		EntityRendererRegistry.register(ModEntities.SANDSTONE_SENTINEL, SandstoneSentinelRenderer::new);
 		EntityRendererRegistry.register(ModEntities.COBBLER, CobblerRenderer::new);

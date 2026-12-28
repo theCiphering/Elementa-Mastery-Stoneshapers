@@ -37,10 +37,14 @@ import net.minecraft.world.level.block.state.BlockState;
 public class LivingDripstoneEntity extends PathfinderMob implements TotemBindable {
 	private static final EntityDataAccessor<Boolean> DATA_HANGING = SynchedEntityData
 			.defineId(LivingDripstoneEntity.class, EntityDataSerializers.BOOLEAN);
+	private static final EntityDataAccessor<Boolean> DATA_AMBUSHING = SynchedEntityData
+			.defineId(LivingDripstoneEntity.class, EntityDataSerializers.BOOLEAN);
 
 	private AttractToTotemGoal attractToTotemGoal;
 	private int awakeTicks;
 	private boolean droppingToAmbush;
+	private boolean returningToCeiling;
+	private int returnHopTicks;
 
 	public LivingDripstoneEntity(EntityType<? extends PathfinderMob> entityType, Level level) {
 		super(entityType, level);
@@ -50,10 +54,15 @@ public class LivingDripstoneEntity extends PathfinderMob implements TotemBindabl
 	protected void defineSynchedData(SynchedEntityData.Builder builder) {
 		super.defineSynchedData(builder);
 		builder.define(DATA_HANGING, false);
+		builder.define(DATA_AMBUSHING, false);
 	}
 
 	public boolean isHanging() {
 		return this.entityData.get(DATA_HANGING);
+	}
+
+	public boolean isUpsideDown() {
+		return isHanging() || this.entityData.get(DATA_AMBUSHING);
 	}
 
 	public void setHanging(boolean hanging) {
@@ -62,6 +71,8 @@ public class LivingDripstoneEntity extends PathfinderMob implements TotemBindabl
 		if (hanging) {
 			this.awakeTicks = 0;
 			this.droppingToAmbush = false;
+			this.returningToCeiling = false;
+			this.entityData.set(DATA_AMBUSHING, false);
 			this.setDeltaMovement(0.0, 0.0, 0.0);
 			this.getNavigation().stop();
 		}
@@ -120,11 +131,25 @@ public class LivingDripstoneEntity extends PathfinderMob implements TotemBindabl
 				if (!aboveState.isSolidRender(this.level(), above) || playerRightUnder) {
 					setHanging(false);
 					this.droppingToAmbush = playerRightUnder;
+					this.entityData.set(DATA_AMBUSHING, playerRightUnder);
 					this.playSound(SoundEvents.POINTED_DRIPSTONE_BREAK, 0.9f, 1.1f);
 				}
 			} else {
+				if (this.returningToCeiling) {
+					this.returnHopTicks++;
+					BlockPos above = this.blockPosition().above();
+					if (this.level().getBlockState(above).isSolidRender(this.level(), above)) {
+						setHanging(true);
+						this.playSound(SoundEvents.DRIPSTONE_BLOCK_PLACE, 0.6f, 1.2f);
+						return;
+					}
+					if (this.returnHopTicks > 25 || (this.returnHopTicks > 4 && this.onGround())) {
+						this.returningToCeiling = false;
+					}
+				}
 				if (this.droppingToAmbush && this.onGround()) {
 					this.droppingToAmbush = false;
+					this.entityData.set(DATA_AMBUSHING, false);
 					this.playSound(SoundEvents.POINTED_DRIPSTONE_LAND, 1.0f, 1.0f);
 					Player victim = this.level().getNearestPlayer(this, 1.5);
 					if (victim != null && !victim.isCreative() && !victim.isSpectator()) {
@@ -132,7 +157,7 @@ public class LivingDripstoneEntity extends PathfinderMob implements TotemBindabl
 					}
 				}
 				this.awakeTicks++;
-				if (this.awakeTicks >= 240 && this.getTarget() == null && this.tickCount % 20 == 0) {
+				if (!this.returningToCeiling && this.awakeTicks >= 240 && this.getTarget() == null && this.tickCount % 20 == 0) {
 					Player nearest = this.level().getNearestPlayer(this, 8.0);
 					if (nearest == null || nearest.isCreative() || nearest.isSpectator()) {
 						tryReturnToCeiling();
@@ -144,14 +169,17 @@ public class LivingDripstoneEntity extends PathfinderMob implements TotemBindabl
 
 	private void tryReturnToCeiling() {
 		BlockPos origin = this.blockPosition();
-		for (int dy = 2; dy <= 10; dy++) {
+		for (int dy = 2; dy <= 7; dy++) {
 			BlockPos candidate = origin.above(dy);
 			BlockPos ceiling = candidate.above();
 			if (this.level().getBlockState(candidate).isAir()
 					&& this.level().getBlockState(ceiling).isSolidRender(this.level(), ceiling)) {
-				this.setPos(candidate.getX() + 0.5, candidate.getY(), candidate.getZ() + 0.5);
-				setHanging(true);
-				this.playSound(SoundEvents.DRIPSTONE_BLOCK_PLACE, 0.6f, 1.2f);
+				double hopVy = Math.min(0.95, 0.42 + dy * 0.085);
+				this.setDeltaMovement(0.0, hopVy, 0.0);
+				this.hasImpulse = true;
+				this.returningToCeiling = true;
+				this.returnHopTicks = 0;
+				this.playSound(SoundEvents.DRIPSTONE_BLOCK_STEP, 0.8f, 1.3f);
 				return;
 			}
 		}

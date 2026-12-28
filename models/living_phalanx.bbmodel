@@ -1,0 +1,390 @@
+﻿{
+    "meta":  {
+                 "format_version":  "4.10",
+                 "model_format":  "modded_entity",
+                 "box_uv":  true
+             },
+    "textures":  [
+                     {
+                         "visible":  true,
+                         "id":  "0",
+                         "namespace":  "elemental_masonry",
+                         "uv_height":  32,
+                         "uv_width":  64,
+                         "name":  "living_phalanx_stone.png",
+                         "source":  "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAAAgCAYAAACinX6EAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAHsSURBVGhDxZhBTsQwDEV7DsSCY7DmSIgFR0CIBSdALOYEnIlDsBuUSqnaN27s2G6z+Jpx8/O/vzUTVZm+vi/X94/PBaV+fnnd1OWzPlvzyzNpP+uW3t39Qxeo9/b714TUz7qe6peMMJ7hMKAG7mdgQutvGUBGGM9wGFAD9RiY0PqbB5AVhnyLHgNqoB4DE1p/U2YY8i16DKiB+xmY0PqbMsN4hsOAGqjHwITW380Z0CLTvK5FhsOAGjS93v5uzoAWeV1nmBcwoAZNr9bW/uYzwErONi/PGNCDSH/LX8BC1sJI+1lTj2E8oF9Pf8shaCGzZpi6l/yWHsN4QL+e/pYzwEKuzyQz1lY9hvEg0t/mPUAjr9elML3mBQzjQaS/+RdgJUt1xLzUDOMB/Xv627wHaOS6theGtUWPYTygf09/08/T4zUCiveYc53DOUMvPICIOddrfaZeeAA0Y90yzw7j0QsPYM+cPMk8O4xHLzyAPXOJR3M2u66pV/eSH9ULD0AyK5/kcf2IMORb9MID2DOXeDTPDuPRSxmAZE6eZM7mWfeG4X7Wkl54AHvmEo/m2WE8euEBRMxrnRXGoxceQMRcap710XopA/Ca173kn6k3/E5wtN7wO0FpP+sj9YbfCY7WG34nOFpv+J3gaL1/88Llrt3RIicAAAAASUVORK5CYII=",
+                         "height":  32,
+                         "particle":  false,
+                         "width":  64,
+                         "mode":  "bitmap",
+                         "uuid":  "tex-ph",
+                         "folder":  "entity",
+                         "saved":  true
+                     }
+                 ],
+    "elements":  [
+                     {
+                         "box_uv":  true,
+                         "uv_offset":  [
+                                           0,
+                                           0
+                                       ],
+                         "origin":  [
+                                        0,
+                                        2,
+                                        0
+                                    ],
+                         "type":  "cube",
+                         "locked":  false,
+                         "uuid":  "ph-body",
+                         "name":  "body",
+                         "from":  [
+                                      -4,
+                                      2,
+                                      -3
+                                  ],
+                         "rescale":  false,
+                         "to":  [
+                                    4,
+                                    9,
+                                    4
+                                ]
+                     },
+                     {
+                         "box_uv":  true,
+                         "uv_offset":  [
+                                           0,
+                                           0
+                                       ],
+                         "origin":  [
+                                        0,
+                                        2,
+                                        0
+                                    ],
+                         "type":  "cube",
+                         "locked":  false,
+                         "uuid":  "ph-brow",
+                         "name":  "brow",
+                         "from":  [
+                                      -4,
+                                      7.5,
+                                      -4
+                                  ],
+                         "rescale":  false,
+                         "to":  [
+                                    4,
+                                    9,
+                                    -3
+                                ]
+                     },
+                     {
+                         "box_uv":  true,
+                         "uv_offset":  [
+                                           0,
+                                           0
+                                       ],
+                         "origin":  [
+                                        0,
+                                        2,
+                                        0
+                                    ],
+                         "type":  "cube",
+                         "locked":  false,
+                         "uuid":  "ph-chl",
+                         "name":  "cheek_l",
+                         "from":  [
+                                      3,
+                                      2,
+                                      -4
+                                  ],
+                         "rescale":  false,
+                         "to":  [
+                                    4,
+                                    7.5,
+                                    -3
+                                ]
+                     },
+                     {
+                         "box_uv":  true,
+                         "uv_offset":  [
+                                           0,
+                                           0
+                                       ],
+                         "origin":  [
+                                        0,
+                                        2,
+                                        0
+                                    ],
+                         "type":  "cube",
+                         "locked":  false,
+                         "uuid":  "ph-chr",
+                         "name":  "cheek_r",
+                         "from":  [
+                                      -4,
+                                      2,
+                                      -4
+                                  ],
+                         "rescale":  false,
+                         "to":  [
+                                    -3,
+                                    7.5,
+                                    -3
+                                ]
+                     },
+                     {
+                         "box_uv":  true,
+                         "uv_offset":  [
+                                           32,
+                                           8
+                                       ],
+                         "origin":  [
+                                        0,
+                                        2,
+                                        0
+                                    ],
+                         "type":  "cube",
+                         "locked":  false,
+                         "uuid":  "ph-visor",
+                         "name":  "visor",
+                         "from":  [
+                                      -3,
+                                      2.5,
+                                      -3.4
+                                  ],
+                         "rescale":  false,
+                         "to":  [
+                                    3,
+                                    7.5,
+                                    -2.4
+                                ]
+                     },
+                     {
+                         "box_uv":  true,
+                         "uv_offset":  [
+                                           48,
+                                           0
+                                       ],
+                         "origin":  [
+                                        0,
+                                        2,
+                                        0
+                                    ],
+                         "type":  "cube",
+                         "locked":  false,
+                         "uuid":  "ph-leye",
+                         "name":  "left_eye",
+                         "from":  [
+                                      1,
+                                      4.5,
+                                      -4.1
+                                  ],
+                         "rescale":  false,
+                         "to":  [
+                                    2.5,
+                                    6.5,
+                                    -3.1
+                                ]
+                     },
+                     {
+                         "box_uv":  true,
+                         "uv_offset":  [
+                                           48,
+                                           0
+                                       ],
+                         "origin":  [
+                                        0,
+                                        2,
+                                        0
+                                    ],
+                         "type":  "cube",
+                         "locked":  false,
+                         "uuid":  "ph-reye",
+                         "name":  "right_eye",
+                         "from":  [
+                                      -2.5,
+                                      4.5,
+                                      -4.1
+                                  ],
+                         "rescale":  false,
+                         "to":  [
+                                    -1,
+                                    6.5,
+                                    -3.1
+                                ]
+                     },
+                     {
+                         "box_uv":  true,
+                         "uv_offset":  [
+                                           0,
+                                           15
+                                       ],
+                         "origin":  [
+                                        0,
+                                        9,
+                                        0
+                                    ],
+                         "type":  "cube",
+                         "locked":  false,
+                         "uuid":  "ph-crest",
+                         "name":  "crest",
+                         "from":  [
+                                      -1,
+                                      9,
+                                      -3
+                                  ],
+                         "rescale":  false,
+                         "to":  [
+                                    1,
+                                    12.5,
+                                    3
+                                ]
+                     },
+                     {
+                         "box_uv":  true,
+                         "uv_offset":  [
+                                           16,
+                                           15
+                                       ],
+                         "origin":  [
+                                        4,
+                                        5.5,
+                                        0
+                                    ],
+                         "type":  "cube",
+                         "locked":  false,
+                         "uuid":  "ph-lsh",
+                         "name":  "left_shield",
+                         "from":  [
+                                      4,
+                                      2.5,
+                                      -3
+                                  ],
+                         "rescale":  false,
+                         "to":  [
+                                    5.5,
+                                    8.5,
+                                    3
+                                ]
+                     },
+                     {
+                         "box_uv":  true,
+                         "uv_offset":  [
+                                           16,
+                                           15
+                                       ],
+                         "origin":  [
+                                        -4,
+                                        5.5,
+                                        0
+                                    ],
+                         "type":  "cube",
+                         "locked":  false,
+                         "uuid":  "ph-rsh",
+                         "name":  "right_shield",
+                         "from":  [
+                                      -5.5,
+                                      2.5,
+                                      -3
+                                  ],
+                         "rescale":  false,
+                         "to":  [
+                                    -4,
+                                    8.5,
+                                    3
+                                ]
+                     },
+                     {
+                         "box_uv":  true,
+                         "uv_offset":  [
+                                           32,
+                                           0
+                                       ],
+                         "origin":  [
+                                        2,
+                                        2,
+                                        0
+                                    ],
+                         "type":  "cube",
+                         "locked":  false,
+                         "uuid":  "ph-lft",
+                         "name":  "left_foot",
+                         "from":  [
+                                      0.5,
+                                      0,
+                                      -1.5
+                                  ],
+                         "rescale":  false,
+                         "to":  [
+                                    3.5,
+                                    2,
+                                    1.5
+                                ]
+                     },
+                     {
+                         "box_uv":  true,
+                         "uv_offset":  [
+                                           32,
+                                           0
+                                       ],
+                         "origin":  [
+                                        -2,
+                                        2,
+                                        0
+                                    ],
+                         "type":  "cube",
+                         "locked":  false,
+                         "uuid":  "ph-rft",
+                         "name":  "right_foot",
+                         "from":  [
+                                      -3.5,
+                                      0,
+                                      -1.5
+                                  ],
+                         "rescale":  false,
+                         "to":  [
+                                    -0.5,
+                                    2,
+                                    1.5
+                                ]
+                     }
+                 ],
+    "visible_box":  [
+                        1,
+                        1,
+                        0
+                    ],
+    "outliner":  [
+                     {
+                         "uuid":  "grp-body",
+                         "name":  "body",
+                         "children":  [
+                                          "ph-body",
+                                          "ph-brow",
+                                          "ph-chl",
+                                          "ph-chr",
+                                          "ph-visor",
+                                          "ph-leye",
+                                          "ph-reye",
+                                          "ph-crest",
+                                          "ph-lsh",
+                                          "ph-rsh",
+                                          "ph-lft",
+                                          "ph-rft"
+                                      ],
+                         "export":  true,
+                         "isOpen":  true,
+                         "origin":  [
+                                        0,
+                                        2,
+                                        0
+                                    ]
+                     }
+                 ],
+    "resolution":  {
+                       "height":  32,
+                       "width":  64
+                   },
+    "name":  "living_phalanx",
+    "model_identifier":  "living_phalanx",
+    "variable_placeholders":  ""
+}

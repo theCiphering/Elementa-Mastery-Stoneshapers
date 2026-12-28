@@ -175,6 +175,17 @@ public final class ModWorldGen {
 				new ShamanEncampmentFeature(NoneFeatureConfiguration.CODEC)
 		);
 
+		Registry.register(
+				BuiltInRegistries.FEATURE,
+				ElementalMasonry.id("cave_phalanx_pillar"),
+				new CavePhalanxPillarFeature(NoneFeatureConfiguration.CODEC)
+		);
+		BiomeModifications.addFeature(
+				BiomeSelectors.foundInOverworld(),
+				GenerationStep.Decoration.UNDERGROUND_DECORATION,
+				ResourceKey.create(Registries.PLACED_FEATURE, ElementalMasonry.id("cave_phalanx_pillar"))
+		);
+
 		// Wild Elemental Shaman Encampments (2-3 huts, central bonfire, Cobbler pen) in high-elemental biomes
 		BiomeModifications.addFeature(
 				BiomeSelectors.includeByKey(

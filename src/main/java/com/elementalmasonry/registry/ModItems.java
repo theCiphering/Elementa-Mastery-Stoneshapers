@@ -5,6 +5,7 @@ import com.elementalmasonry.entity.GranelingEntity;
 import com.elementalmasonry.entity.LivingAerolithEntity;
 import com.elementalmasonry.entity.LivingCinderEntity;
 import com.elementalmasonry.entity.LivingDripstoneEntity;
+import com.elementalmasonry.entity.LivingPhalanxEntity;
 import com.elementalmasonry.entity.SandstoneSentinelEntity;
 import com.elementalmasonry.item.FilledGeodeItem;
 import com.elementalmasonry.item.ResonantBellItem;
@@ -37,18 +38,23 @@ public final class ModItems {
 			new FilledGeodeItem(new Item.Properties().stacksTo(16), LivingAerolithEntity.class, TotemElement.LEVITY, "Living Aerolith"));
 	public static final Item DRIPSTONE_GEODE = register("dripstone_geode",
 			new FilledGeodeItem(new Item.Properties().stacksTo(16), LivingDripstoneEntity.class, TotemElement.TREMORS, "Living Dripstone"));
+	public static final Item PHALANX_GEODE = register("phalanx_geode",
+			new FilledGeodeItem(new Item.Properties().stacksTo(16), LivingPhalanxEntity.class, TotemElement.BULWARK, "Living Stone"));
 	public static final Item RESONANT_BELL = register("resonant_bell", new ResonantBellItem(new Item.Properties().durability(3)));
 	public static final Item GRANITE_SHARD = register("granite_shard", new Item(new Item.Properties()));
 	public static final Item SAND_ROD = register("sand_rod", new Item(new Item.Properties()));
 	public static final Item CINDER_SHARD = register("cinder_shard", new Item(new Item.Properties()));
 	public static final Item AEROLITH_SHARD = register("aerolith_shard", new Item(new Item.Properties()));
 	public static final Item DRIPSTONE_SHARD = register("dripstone_shard", new Item(new Item.Properties()));
+	public static final Item PHALANX_SHARD = register("phalanx_shard", new Item(new Item.Properties()));
 	public static final Item LIVING_CINDER_SPAWN_EGG = register("living_cinder_spawn_egg",
 			new SpawnEggItem(ModEntities.LIVING_CINDER, 0x3A1F18, 0xFF7B1C, new Item.Properties()));
 	public static final Item LIVING_AEROLITH_SPAWN_EGG = register("living_aerolith_spawn_egg",
 			new SpawnEggItem(ModEntities.LIVING_AEROLITH, 0xEAE6DC, 0x6CD4F8, new Item.Properties()));
 	public static final Item LIVING_DRIPSTONE_SPAWN_EGG = register("living_dripstone_spawn_egg",
 			new SpawnEggItem(ModEntities.LIVING_DRIPSTONE, 0x8E725C, 0xFFC440, new Item.Properties()));
+	public static final Item LIVING_PHALANX_SPAWN_EGG = register("living_phalanx_spawn_egg",
+			new SpawnEggItem(ModEntities.LIVING_PHALANX, 0x8A8C90, 0xB24238, new Item.Properties()));
 	public static final Item RAGING_MAGMA_SPAWN_EGG = register("raging_magma_spawn_egg",
 			new SpawnEggItem(ModEntities.RAGING_MAGMA, 0x24100C, 0xFF3300, new Item.Properties()));
 	public static final Item RAGING_GARGOYLE_SPAWN_EGG = register("raging_gargoyle_spawn_egg",
@@ -110,6 +116,7 @@ public final class ModItems {
 						output.accept(CINDER_GEODE);
 						output.accept(AEROLITH_GEODE);
 						output.accept(DRIPSTONE_GEODE);
+						output.accept(PHALANX_GEODE);
 						output.accept(ModBlocks.EMBERSTONE);
 						output.accept(ModBlocks.EMBERCOBBLESTONE);
 						output.accept(ModBlocks.TAIGASTONE);
@@ -121,9 +128,11 @@ public final class ModItems {
 						output.accept(CINDER_SHARD);
 						output.accept(AEROLITH_SHARD);
 						output.accept(DRIPSTONE_SHARD);
+						output.accept(PHALANX_SHARD);
 						output.accept(LIVING_CINDER_SPAWN_EGG);
 						output.accept(LIVING_AEROLITH_SPAWN_EGG);
 						output.accept(LIVING_DRIPSTONE_SPAWN_EGG);
+						output.accept(LIVING_PHALANX_SPAWN_EGG);
 						output.accept(RAGING_MAGMA_SPAWN_EGG);
 						output.accept(RAGING_GARGOYLE_SPAWN_EGG);
 						output.accept(RAGING_WALL_SPAWN_EGG);

@@ -3,8 +3,11 @@ package com.elementalmasonry.world;
 import com.elementalmasonry.ElementalMasonry;
 import com.elementalmasonry.block.StoneshapingChimneyBlock;
 import com.elementalmasonry.block.StoneshapingFurnaceBaseBlock;
+import com.elementalmasonry.block.entity.ShamanTotemBlockEntity;
+import com.elementalmasonry.entity.LivingAerolithEntity;
 import com.elementalmasonry.entity.LivingDripstoneEntity;
 import com.elementalmasonry.entity.SandstoneSentinelEntity;
+import com.elementalmasonry.shaman.TotemElement;
 import com.elementalmasonry.registry.ModBlocks;
 import com.elementalmasonry.registry.ModEntities;
 import com.elementalmasonry.registry.ModItems;
@@ -211,7 +214,7 @@ public final class TestingRoomBuilder {
 		int maxX = cx + 26;
 		int minZ = cz - 22;
 		int maxZ = cz + 22;
-		int wallTopY = cy + 10;
+		int wallTopY = cy + 6;
 
 		for (int x = minX; x <= maxX; x++) {
 			for (int z = minZ; z <= maxZ; z++) {
@@ -220,15 +223,15 @@ public final class TestingRoomBuilder {
 				boolean isLantern = ((x - cx) % 8 == 0) && ((z - cz) % 8 == 0) && !isBorder;
 				BlockState floor;
 				if (isBorder) {
-					floor = Blocks.POLISHED_DEEPSLATE.defaultBlockState();
+					floor = Blocks.MOSSY_COBBLESTONE.defaultBlockState();
 				} else if (isLantern) {
-					floor = Blocks.SEA_LANTERN.defaultBlockState();
+					floor = Blocks.LANTERN.defaultBlockState();
 				} else if (isInnerFrame) {
-					floor = Blocks.STONE_BRICKS.defaultBlockState();
+					floor = Blocks.COARSE_DIRT.defaultBlockState();
 				} else {
-					floor = ((x + z) & 1) == 0
-							? Blocks.SMOOTH_STONE.defaultBlockState()
-							: Blocks.POLISHED_ANDESITE.defaultBlockState();
+					int h = Math.abs((x * 31 + z * 17) % 7);
+					floor = h == 0 ? Blocks.MOSSY_COBBLESTONE.defaultBlockState()
+							: (h <= 2 ? Blocks.COARSE_DIRT.defaultBlockState() : Blocks.GRASS_BLOCK.defaultBlockState());
 				}
 				level.setBlock(new BlockPos(x, cy, z), floor, Block.UPDATE_ALL);
 
@@ -245,14 +248,14 @@ public final class TestingRoomBuilder {
 							level.setBlock(pos, Blocks.AIR.defaultBlockState(), Block.UPDATE_ALL);
 						} else {
 							boolean isPillar = ((x - cx) % 8 == 0) || ((z - cz) % 8 == 0);
-							boolean isWindow = !isPillar && y >= cy + 3 && y <= cy + 7;
+							boolean isWindow = !isPillar && y >= cy + 3 && y <= cy + 4;
 							BlockState wall;
 							if (y == wallTopY) {
-								wall = Blocks.POLISHED_DEEPSLATE.defaultBlockState();
+								wall = Blocks.MOSSY_COBBLESTONE.defaultBlockState();
 							} else if (isWindow) {
-								wall = Blocks.GLASS.defaultBlockState();
+								wall = Blocks.OAK_FENCE.defaultBlockState();
 							} else {
-								wall = isPillar ? Blocks.POLISHED_DEEPSLATE.defaultBlockState() : Blocks.STONE_BRICKS.defaultBlockState();
+								wall = isPillar ? Blocks.SPRUCE_LOG.defaultBlockState() : Blocks.COBBLESTONE.defaultBlockState();
 							}
 							level.setBlock(pos, wall, Block.UPDATE_ALL);
 						}
@@ -471,6 +474,13 @@ public final class TestingRoomBuilder {
 		buildFortressDemo(level, new BlockPos(cx + 48, cy + 1, cz - 4), rand);
 		// SOUTH-WEST GROTTO: Dripstone Cave ceiling with hanging Living Dripstones!
 		buildDripstoneCaveDemo(level, new BlockPos(cx - 24, cy + 1, cz + 22), rand);
+		// Disguised Living Phalanx pillars near the grotto
+		CavePhalanxPillarFeature.placePillar(level, new BlockPos(cx - 14, cy + 1, cz + 18), rand);
+		CavePhalanxPillarFeature.placePillar(level, new BlockPos(cx - 10, cy + 1, cz + 18), rand);
+		// Central Archaic Totem Shrine Ring (all 6 attuned totems + Geode Filler)
+		buildTotemShrineRing(level, new BlockPos(cx, cy + 1, cz));
+		// South-East Sky Spire: Calcite peak with soaring Living Aeroliths
+		buildAerolithSpireDemo(level, new BlockPos(cx + 20, cy + 1, cz + 20), rand);
 	}
 
 	private static void buildBurntForgeDemo(ServerLevel level, BlockPos origin, RandomSource rand) {
@@ -551,6 +561,56 @@ public final class TestingRoomBuilder {
 		}
 	}
 
+	private static void buildTotemShrineRing(ServerLevel level, BlockPos center) {
+		level.setBlock(center, Blocks.CAMPFIRE.defaultBlockState(), Block.UPDATE_ALL);
+		level.setBlock(center.offset(0, 0, -2), ModBlocks.GEODE_FILLER.defaultBlockState(), Block.UPDATE_ALL);
+		TotemElement[] elements = {
+				TotemElement.MELODIES, TotemElement.IGNITION, TotemElement.EXHAUSTION,
+				TotemElement.LEVITY, TotemElement.TREMORS, TotemElement.BULWARK
+		};
+		// Spread each totem into its own dedicated section (~32 blocks apart) so effects & boundaries never overlap
+		int[][] offsets = {
+				{-36, -34}, {0, -38}, {36, -34},
+				{-36, 36},  {0, 38},  {36, 36}
+		};
+		java.util.UUID devOwner = java.util.UUID.nameUUIDFromBytes("Player".getBytes(java.nio.charset.StandardCharsets.UTF_8));
+		for (int i = 0; i < elements.length; i++) {
+			BlockPos ped = center.offset(offsets[i][0], 0, offsets[i][1]);
+			for (int dx = -1; dx <= 1; dx++) {
+				for (int dz = -1; dz <= 1; dz++) {
+					level.setBlock(ped.offset(dx, -1, dz), Blocks.MOSSY_COBBLESTONE.defaultBlockState(), Block.UPDATE_ALL);
+				}
+			}
+			level.setBlock(ped, Blocks.MOSSY_COBBLESTONE.defaultBlockState(), Block.UPDATE_ALL);
+			BlockPos totemPos = ped.above();
+			level.setBlock(totemPos, ModBlocks.SHAMAN_TOTEM.defaultBlockState(), Block.UPDATE_ALL);
+			if (level.getBlockEntity(totemPos) instanceof ShamanTotemBlockEntity totem) {
+				totem.setOwner(devOwner, "Player");
+				totem.attuneTo(elements[i]);
+			}
+		}
+	}
+
+	private static void buildAerolithSpireDemo(ServerLevel level, BlockPos origin, RandomSource rand) {
+		for (int dy = 0; dy <= 7; dy++) {
+			int r = dy <= 2 ? 2 : (dy <= 5 ? 1 : 0);
+			for (int dx = -r; dx <= r; dx++) {
+				for (int dz = -r; dz <= r; dz++) {
+					Block b = (dy >= 4) ? Blocks.CALCITE : Blocks.STONE;
+					level.setBlock(origin.offset(dx, dy, dz), b.defaultBlockState(), Block.UPDATE_ALL);
+				}
+			}
+		}
+		for (int i = 0; i < 3; i++) {
+			LivingAerolithEntity bird = ModEntities.LIVING_AEROLITH.create(level);
+			if (bird != null) {
+				bird.moveTo(origin.getX() + (i - 1) * 3.0, origin.getY() + 14.0 + i * 2.0, origin.getZ(), rand.nextFloat() * 360.0f, 0.0f);
+				bird.setPersistenceRequired();
+				level.addFreshEntity(bird);
+			}
+		}
+	}
+
 	private static void buildDripstoneCaveDemo(ServerLevel level, BlockPos origin, RandomSource rand) {
 		for (int dx = -4; dx <= 4; dx++) {
 			for (int dz = -4; dz <= 4; dz++) {
@@ -608,6 +668,7 @@ public final class TestingRoomBuilder {
 			c1.setItem(s++, new ItemStack(ModItems.LIVING_CINDER_SPAWN_EGG, 16));
 			c1.setItem(s++, new ItemStack(ModItems.LIVING_AEROLITH_SPAWN_EGG, 16));
 			c1.setItem(s++, new ItemStack(ModItems.LIVING_DRIPSTONE_SPAWN_EGG, 16));
+			c1.setItem(s++, new ItemStack(ModItems.LIVING_PHALANX_SPAWN_EGG, 16));
 			c1.setItem(s++, new ItemStack(ModItems.EMBERSTONE_ELEMENTAL_SPAWN_EGG, 16));
 			c1.setItem(s++, new ItemStack(ModItems.TAIGASTONE_ELEMENTAL_SPAWN_EGG, 16));
 			c1.setItem(s++, new ItemStack(ModItems.RAGING_MAGMA_SPAWN_EGG, 16));
@@ -630,6 +691,7 @@ public final class TestingRoomBuilder {
 			c2.setItem(s++, new ItemStack(ModItems.CINDER_GEODE, 4));
 			c2.setItem(s++, new ItemStack(ModItems.AEROLITH_GEODE, 4));
 			c2.setItem(s++, new ItemStack(ModItems.DRIPSTONE_GEODE, 4));
+			c2.setItem(s++, new ItemStack(ModItems.PHALANX_GEODE, 4));
 			c2.setItem(s++, new ItemStack(Items.COPPER_INGOT, 64));
 			c2.setItem(s++, new ItemStack(Items.OAK_LOG, 64));
 			c2.setItem(s++, new ItemStack(Items.EMERALD, 64));
@@ -652,6 +714,7 @@ public final class TestingRoomBuilder {
 			c1.setItem(s++, new ItemStack(ModItems.CINDER_SHARD, 64));
 			c1.setItem(s++, new ItemStack(ModItems.AEROLITH_SHARD, 64));
 			c1.setItem(s++, new ItemStack(ModItems.DRIPSTONE_SHARD, 64));
+			c1.setItem(s++, new ItemStack(ModItems.PHALANX_SHARD, 64));
 			c1.setItem(s++, new ItemStack(ModItems.EMBER_SHARD, 64));
 			c1.setItem(s++, new ItemStack(ModItems.GLACIAL_SHARD, 64));
 			c1.setItem(s++, new ItemStack(ModItems.RESONANT_BELL, 4));

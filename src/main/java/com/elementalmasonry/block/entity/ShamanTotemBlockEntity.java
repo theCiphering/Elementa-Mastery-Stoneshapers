@@ -22,7 +22,11 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.NeutralMob;
+import net.minecraft.world.entity.OwnableEntity;
 import net.minecraft.world.entity.TamableAnimal;
+import net.minecraft.world.entity.animal.horse.AbstractHorse;
+import net.minecraft.world.entity.monster.Enemy;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.BaseFireBlock;
@@ -48,6 +52,7 @@ public class ShamanTotemBlockEntity extends BlockEntity {
 	public static final int EXHAUSTION_RADIUS = 10;
 	public static final int LEVITY_RADIUS = 16;
 	public static final int TREMORS_RADIUS = 10;
+	public static final int BULWARK_RADIUS = 12;
 
 	private static final String TAG_OWNER_UUID = "OwnerUuid";
 	private static final String TAG_OWNER_NAME = "OwnerName";
@@ -199,6 +204,7 @@ public class ShamanTotemBlockEntity extends BlockEntity {
 			case EXHAUSTION -> tickExhaustion(serverLevel, pos, be.ownerUuid, tick);
 			case LEVITY -> tickLevity(serverLevel, pos, tick);
 			case TREMORS -> tickTremors(serverLevel, pos, tick);
+			case BULWARK -> tickBulwark(serverLevel, pos, be.ownerUuid, tick);
 			default -> {
 			}
 		}
@@ -218,6 +224,7 @@ public class ShamanTotemBlockEntity extends BlockEntity {
 			case EXHAUSTION -> EXHAUSTION_RADIUS;
 			case LEVITY -> LEVITY_RADIUS;
 			case TREMORS -> TREMORS_RADIUS;
+			case BULWARK -> BULWARK_RADIUS;
 			default -> 0;
 		};
 		if (radius <= 0) {
@@ -229,6 +236,7 @@ public class ShamanTotemBlockEntity extends BlockEntity {
 			case EXHAUSTION -> new Vector3f(0.91f, 0.83f, 0.62f);
 			case LEVITY -> new Vector3f(0.42f, 0.83f, 0.97f);
 			case TREMORS -> new Vector3f(0.65f, 0.53f, 0.44f);
+			case BULWARK -> new Vector3f(0.68f, 0.70f, 0.74f);
 			default -> new Vector3f(1.0f, 1.0f, 1.0f);
 		};
 		DustParticleOptions dust = new DustParticleOptions(color, 1.15f);
@@ -238,6 +246,18 @@ public class ShamanTotemBlockEntity extends BlockEntity {
 			double px = pos.getX() + 0.5 + Math.cos(angle) * radius;
 			double pz = pos.getZ() + 0.5 + Math.sin(angle) * radius;
 			level.sendParticles(dust, px, pos.getY() + 0.35, pz, 1, 0.0, 0.05, 0.0, 0.0);
+		}
+	}
+
+	private static void tickBulwark(ServerLevel level, BlockPos pos, @Nullable UUID ownerUuid, long tick) {
+		if (tick % 20 != 0 || ownerUuid == null) {
+			return;
+		}
+		AABB box = new AABB(pos).inflate(BULWARK_RADIUS);
+		for (Player player : level.getEntitiesOfClass(Player.class, box)) {
+			if (player.getUUID().equals(ownerUuid)) {
+				player.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 60, 0, true, false, true));
+			}
 		}
 	}
 
@@ -328,6 +348,9 @@ public class ShamanTotemBlockEntity extends BlockEntity {
 				if (isFriendlyToOwner(entity, ownerUuid) || entity.fireImmune()) {
 					continue;
 				}
+				if (!(entity instanceof Enemy) || (entity instanceof NeutralMob neutral && !neutral.isAngry())) {
+					continue;
+				}
 				if (level.random.nextFloat() < 0.45f) {
 					entity.igniteForSeconds(2.0f);
 				}
@@ -366,12 +389,12 @@ public class ShamanTotemBlockEntity extends BlockEntity {
 			}
 		}
 
-		// Quicksand-like slowness on all entities other than the owner
+		// Quicksand-like slowness on all entities other than the owner and pets
 		if (tick % 15 == 0) {
 			AABB box = new AABB(pos).inflate(EXHAUSTION_RADIUS);
 			List<LivingEntity> entities = level.getEntitiesOfClass(LivingEntity.class, box, LivingEntity::isAlive);
 			for (LivingEntity entity : entities) {
-				if (ownerUuid != null && entity instanceof Player p && p.getUUID().equals(ownerUuid)) {
+				if (isFriendlyToOwner(entity, ownerUuid)) {
 					continue;
 				}
 				entity.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 35, 2, true, false));
@@ -380,13 +403,16 @@ public class ShamanTotemBlockEntity extends BlockEntity {
 	}
 
 	private static boolean isFriendlyToOwner(LivingEntity entity, @Nullable UUID ownerUuid) {
-		if (ownerUuid == null) {
-			return false;
-		}
-		if (entity instanceof Player p && p.getUUID().equals(ownerUuid)) {
+		if (ownerUuid != null && entity instanceof Player p && p.getUUID().equals(ownerUuid)) {
 			return true;
 		}
-		return entity instanceof TamableAnimal tame && tame.isTame() && ownerUuid.equals(tame.getOwnerUUID());
+		if (entity instanceof TamableAnimal tame && tame.isTame()) {
+			return true;
+		}
+		if (entity instanceof AbstractHorse horse && horse.isTamed()) {
+			return true;
+		}
+		return entity instanceof OwnableEntity ownable && ownable.getOwnerUUID() != null;
 	}
 
 	@Override

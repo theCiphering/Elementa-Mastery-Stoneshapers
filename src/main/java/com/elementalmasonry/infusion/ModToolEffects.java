@@ -79,10 +79,11 @@ public final class ModToolEffects {
 			);
 			result.set(DataComponents.ATTRIBUTE_MODIFIERS, updated);
 		}
-		if (fusion == ElementalFusion.GRANITE) {
+		if (fusion == ElementalFusion.GRANITE || fusion == ElementalFusion.PHALANX) {
 			int baseMax = result.getMaxDamage();
 			if (baseMax > 0) {
-				result.set(DataComponents.MAX_DAMAGE, Math.round(baseMax * 1.25f));
+				int bonus = fusion == ElementalFusion.PHALANX ? Math.max(15, (int) Math.round(baseMax * 0.25)) : Math.max(25, (int) Math.round(baseMax * 0.25));
+				result.set(DataComponents.MAX_DAMAGE, baseMax + bonus);
 			}
 		}
 		return result;
@@ -150,6 +151,12 @@ public final class ModToolEffects {
 							new BlockParticleOption(ParticleTypes.FALLING_DUST, Blocks.DRIPSTONE_BLOCK.defaultBlockState()),
 							target.getX(), target.getY() + target.getBbHeight() * 0.5, target.getZ(),
 							8, 0.2, 0.2, 0.2, 0.04);
+				}
+				case PHALANX -> {
+					double dx = player.getX() - target.getX();
+					double dz = player.getZ() - target.getZ();
+					target.knockback(0.65, dx, dz);
+					target.playSound(SoundEvents.SHIELD_BLOCK, 0.6f, 1.15f);
 				}
 				default -> {}
 			}

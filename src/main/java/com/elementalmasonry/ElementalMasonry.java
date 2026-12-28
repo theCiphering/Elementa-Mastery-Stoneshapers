@@ -13,6 +13,7 @@ import com.elementalmasonry.registry.ModMenuTypes;
 import com.elementalmasonry.registry.ModVillagers;
 import com.elementalmasonry.world.GraniteVibrationHandler;
 import com.elementalmasonry.world.ModWorldGen;
+import com.elementalmasonry.world.PhalanxPillarSavedData;
 import com.elementalmasonry.world.TestingRoomBuilder;
 import com.elementalmasonry.world.VillagePoolInjector;
 import net.fabricmc.api.ModInitializer;
@@ -41,6 +42,7 @@ public class ElementalMasonry implements ModInitializer {
 		ModNetworking.register();
 		ModToolEffects.registerCallbacks();
 		GraniteVibrationHandler.register();
+		PhalanxPillarSavedData.registerBreakCallback();
 		ModWorldGen.registerSpawns();
 		VillagePoolInjector.register();
 		TestingRoomBuilder.register();

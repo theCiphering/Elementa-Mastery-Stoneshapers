@@ -5,6 +5,7 @@ import com.elementalmasonry.entity.CobblerEntity;
 import com.elementalmasonry.entity.LivingAerolithEntity;
 import com.elementalmasonry.entity.LivingCinderEntity;
 import com.elementalmasonry.entity.LivingDripstoneEntity;
+import com.elementalmasonry.entity.LivingPhalanxEntity;
 import com.elementalmasonry.entity.RagingMagmaEntity;
 import com.elementalmasonry.entity.RagingGargoyleEntity;
 import com.elementalmasonry.entity.RagingWallEntity;
@@ -34,6 +35,12 @@ public final class ModEntities {
 			"living_dripstone",
 			EntityType.Builder.of(LivingDripstoneEntity::new, MobCategory.MONSTER)
 					.sized(0.65f, 1.05f)
+	);
+
+	public static final EntityType<LivingPhalanxEntity> LIVING_PHALANX = register(
+			"living_phalanx",
+			EntityType.Builder.of(LivingPhalanxEntity::new, MobCategory.MONSTER)
+					.sized(0.65f, 0.70f)
 	);
 
 	public static final EntityType<LivingCinderEntity> LIVING_CINDER = register(
@@ -130,6 +137,7 @@ public final class ModEntities {
 	public static void registerAll() {
 		FabricDefaultAttributeRegistry.register(LIVING_AEROLITH, LivingAerolithEntity.createAttributes());
 		FabricDefaultAttributeRegistry.register(LIVING_DRIPSTONE, LivingDripstoneEntity.createAttributes());
+		FabricDefaultAttributeRegistry.register(LIVING_PHALANX, LivingPhalanxEntity.createAttributes());
 		FabricDefaultAttributeRegistry.register(LIVING_CINDER, LivingCinderEntity.createAttributes());
 		FabricDefaultAttributeRegistry.register(RAGING_MAGMA, RagingMagmaEntity.createAttributes());
 		FabricDefaultAttributeRegistry.register(RAGING_GARGOYLE, RagingGargoyleEntity.createAttributes());

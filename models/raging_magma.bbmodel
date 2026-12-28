@@ -1,0 +1,377 @@
+﻿{
+    "meta":  {
+                 "format_version":  "4.10",
+                 "model_format":  "modded_entity",
+                 "box_uv":  true
+             },
+    "textures":  [
+                     {
+                         "visible":  true,
+                         "id":  "0",
+                         "namespace":  "elemental_masonry",
+                         "uv_height":  64,
+                         "uv_width":  128,
+                         "name":  "raging_magma.png",
+                         "source":  "data:image/png;base64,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",
+                         "height":  64,
+                         "particle":  false,
+                         "width":  128,
+                         "mode":  "bitmap",
+                         "uuid":  "tex-rmagma",
+                         "folder":  "entity",
+                         "saved":  true
+                     }
+                 ],
+    "elements":  [
+                     {
+                         "box_uv":  true,
+                         "uv_offset":  [
+                                           0,
+                                           0
+                                       ],
+                         "origin":  [
+                                        0,
+                                        22,
+                                        0
+                                    ],
+                         "type":  "cube",
+                         "locked":  false,
+                         "uuid":  "rm-chest",
+                         "name":  "chest",
+                         "from":  [
+                                      -9,
+                                      16,
+                                      -6
+                                  ],
+                         "rescale":  false,
+                         "to":  [
+                                    9,
+                                    28,
+                                    6
+                                ]
+                     },
+                     {
+                         "box_uv":  true,
+                         "uv_offset":  [
+                                           60,
+                                           0
+                                       ],
+                         "origin":  [
+                                        0,
+                                        24,
+                                        -3
+                                    ],
+                         "type":  "cube",
+                         "locked":  false,
+                         "uuid":  "rm-head",
+                         "name":  "head",
+                         "from":  [
+                                      -4,
+                                      20,
+                                      -10
+                                  ],
+                         "rescale":  false,
+                         "to":  [
+                                    4,
+                                    28,
+                                    -2
+                                ]
+                     },
+                     {
+                         "box_uv":  true,
+                         "uv_offset":  [
+                                           0,
+                                           24
+                                       ],
+                         "origin":  [
+                                        0,
+                                        16,
+                                        0
+                                    ],
+                         "type":  "cube",
+                         "locked":  false,
+                         "uuid":  "rm-waist",
+                         "name":  "waist",
+                         "from":  [
+                                      -5,
+                                      8,
+                                      -4
+                                  ],
+                         "rescale":  false,
+                         "to":  [
+                                    5,
+                                    16,
+                                    4
+                                ]
+                     },
+                     {
+                         "box_uv":  true,
+                         "uv_offset":  [
+                                           36,
+                                           24
+                                       ],
+                         "origin":  [
+                                        0,
+                                        8,
+                                        0
+                                    ],
+                         "type":  "cube",
+                         "locked":  false,
+                         "uuid":  "rm-tail",
+                         "name":  "tail",
+                         "from":  [
+                                      -2.5,
+                                      0,
+                                      -2.5
+                                  ],
+                         "rescale":  false,
+                         "to":  [
+                                    2.5,
+                                    8,
+                                    2.5
+                                ]
+                     },
+                     {
+                         "box_uv":  true,
+                         "uv_offset":  [
+                                           60,
+                                           16
+                                       ],
+                         "origin":  [
+                                        -9.5,
+                                        23,
+                                        -1
+                                    ],
+                         "type":  "cube",
+                         "locked":  false,
+                         "uuid":  "rm-rarm",
+                         "name":  "right_arm",
+                         "from":  [
+                                      -15.5,
+                                      11,
+                                      -4
+                                  ],
+                         "rescale":  false,
+                         "to":  [
+                                    -9.5,
+                                    25,
+                                    2
+                                ]
+                     },
+                     {
+                         "box_uv":  true,
+                         "uv_offset":  [
+                                           84,
+                                           16
+                                       ],
+                         "origin":  [
+                                        -9.5,
+                                        23,
+                                        -1
+                                    ],
+                         "type":  "cube",
+                         "locked":  false,
+                         "uuid":  "rm-rbracer",
+                         "name":  "right_bracer",
+                         "from":  [
+                                      -16,
+                                      13,
+                                      -4.5
+                                  ],
+                         "rescale":  false,
+                         "to":  [
+                                    -9,
+                                    18,
+                                    2.5
+                                ]
+                     },
+                     {
+                         "box_uv":  true,
+                         "uv_offset":  [
+                                           60,
+                                           16
+                                       ],
+                         "origin":  [
+                                        9.5,
+                                        23,
+                                        -1
+                                    ],
+                         "type":  "cube",
+                         "locked":  false,
+                         "uuid":  "rm-larm",
+                         "mirror_uv":  true,
+                         "name":  "left_arm",
+                         "from":  [
+                                      9.5,
+                                      11,
+                                      -4
+                                  ],
+                         "rescale":  false,
+                         "to":  [
+                                    15.5,
+                                    25,
+                                    2
+                                ]
+                     },
+                     {
+                         "box_uv":  true,
+                         "uv_offset":  [
+                                           84,
+                                           16
+                                       ],
+                         "origin":  [
+                                        9.5,
+                                        23,
+                                        -1
+                                    ],
+                         "type":  "cube",
+                         "locked":  false,
+                         "uuid":  "rm-lbracer",
+                         "mirror_uv":  true,
+                         "name":  "left_bracer",
+                         "from":  [
+                                      9,
+                                      13,
+                                      -4.5
+                                  ],
+                         "rescale":  false,
+                         "to":  [
+                                    16,
+                                    18,
+                                    2.5
+                                ]
+                     },
+                     {
+                         "box_uv":  true,
+                         "uv_offset":  [
+                                           0,
+                                           44
+                                       ],
+                         "origin":  [
+                                        16,
+                                        22,
+                                        0
+                                    ],
+                         "type":  "cube",
+                         "locked":  false,
+                         "uuid":  "rm-orb0",
+                         "name":  "orb0",
+                         "from":  [
+                                      13,
+                                      19,
+                                      -3
+                                  ],
+                         "rescale":  false,
+                         "to":  [
+                                    19,
+                                    25,
+                                    3
+                                ]
+                     },
+                     {
+                         "box_uv":  true,
+                         "uv_offset":  [
+                                           0,
+                                           44
+                                       ],
+                         "origin":  [
+                                        -16,
+                                        22,
+                                        0
+                                    ],
+                         "type":  "cube",
+                         "locked":  false,
+                         "uuid":  "rm-orb1",
+                         "name":  "orb1",
+                         "from":  [
+                                      -19,
+                                      19,
+                                      -3
+                                  ],
+                         "rescale":  false,
+                         "to":  [
+                                    -13,
+                                    25,
+                                    3
+                                ]
+                     },
+                     {
+                         "box_uv":  true,
+                         "uv_offset":  [
+                                           0,
+                                           44
+                                       ],
+                         "origin":  [
+                                        0,
+                                        22,
+                                        16
+                                    ],
+                         "type":  "cube",
+                         "locked":  false,
+                         "uuid":  "rm-orb2",
+                         "name":  "orb2",
+                         "from":  [
+                                      -3,
+                                      19,
+                                      13
+                                  ],
+                         "rescale":  false,
+                         "to":  [
+                                    3,
+                                    25,
+                                    19
+                                ]
+                     }
+                 ],
+    "visible_box":  [
+                        2,
+                        2,
+                        0
+                    ],
+    "outliner":  [
+                     "rm-chest",
+                     "rm-head",
+                     "rm-waist",
+                     "rm-tail",
+                     {
+                         "uuid":  "grp-rarm",
+                         "name":  "right_arm",
+                         "children":  [
+                                          "rm-rarm",
+                                          "rm-rbracer"
+                                      ],
+                         "export":  true,
+                         "isOpen":  true,
+                         "origin":  [
+                                        -9.5,
+                                        23,
+                                        -1
+                                    ]
+                     },
+                     {
+                         "uuid":  "grp-larm",
+                         "name":  "left_arm",
+                         "children":  [
+                                          "rm-larm",
+                                          "rm-lbracer"
+                                      ],
+                         "export":  true,
+                         "isOpen":  true,
+                         "origin":  [
+                                        9.5,
+                                        23,
+                                        -1
+                                    ]
+                     },
+                     "rm-orb0",
+                     "rm-orb1",
+                     "rm-orb2"
+                 ],
+    "resolution":  {
+                       "height":  64,
+                       "width":  128
+                   },
+    "name":  "raging_magma",
+    "model_identifier":  "raging_magma",
+    "variable_placeholders":  ""
+}

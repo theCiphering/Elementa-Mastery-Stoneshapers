@@ -1,0 +1,153 @@
+﻿{
+    "meta":  {
+                 "format_version":  "4.10",
+                 "model_format":  "modded_entity",
+                 "box_uv":  true
+             },
+    "textures":  [
+                     {
+                         "visible":  true,
+                         "id":  "0",
+                         "namespace":  "elemental_masonry",
+                         "uv_height":  32,
+                         "uv_width":  32,
+                         "name":  "living_cinder.png",
+                         "source":  "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAABO0lEQVR4Xu2XsQ3CMBBFbwQaJERDDxtQ0bAEIzALa7AXm5jY0kWX79j5l6NBSoHyc7qXZ2wcC7meDumy35WP5sf5OGat55rtaWUvKwyUnpLSWyY9+Z5hUWhz7isDYCAdRO5TOctaIdYFC5gtZAfR6m+xWke2zIAHyoOICDELA+k31x47E0tsKytbloCB8IeY71nWCm0916olYKBW/xp23AUeaC6vZatdwEARIbLlR9hqbEERIbKTJehB6XMboZyxv8f2BjsuwRKkUswMa+uYJ7uAhSJCZJtL0IMiQmSrXcBA2B9hJb2G0+0+vOXIKz7AK0RW5iS9a1SIdfcMRIXIumcAJV4hZvcMRIXIumcAH+YVIrsdx9WLiIEiQmT/5zj+lRDr9HGMkrVCzNtxXO0CBsL+CEv9O0YoIkT2C8U0923aqU3VAAAAAElFTkSuQmCC",
+                         "height":  32,
+                         "particle":  false,
+                         "width":  32,
+                         "mode":  "bitmap",
+                         "uuid":  "tex-cinder",
+                         "folder":  "entity",
+                         "saved":  true
+                     }
+                 ],
+    "elements":  [
+                     {
+                         "box_uv":  true,
+                         "uv_offset":  [
+                                           0,
+                                           0
+                                       ],
+                         "origin":  [
+                                        0,
+                                        8,
+                                        0
+                                    ],
+                         "type":  "cube",
+                         "locked":  false,
+                         "uuid":  "cinder-body",
+                         "name":  "body",
+                         "from":  [
+                                      -4,
+                                      4,
+                                      -4
+                                  ],
+                         "rescale":  false,
+                         "to":  [
+                                    4,
+                                    12,
+                                    4
+                                ]
+                     },
+                     {
+                         "box_uv":  true,
+                         "uv_offset":  [
+                                           0,
+                                           16
+                                       ],
+                         "origin":  [
+                                        7,
+                                        8,
+                                        0
+                                    ],
+                         "type":  "cube",
+                         "locked":  false,
+                         "uuid":  "cinder-orb0",
+                         "name":  "orb0",
+                         "from":  [
+                                      5.5,
+                                      6.5,
+                                      -1.5
+                                  ],
+                         "rescale":  false,
+                         "to":  [
+                                    8.5,
+                                    9.5,
+                                    1.5
+                                ]
+                     },
+                     {
+                         "box_uv":  true,
+                         "uv_offset":  [
+                                           0,
+                                           16
+                                       ],
+                         "origin":  [
+                                        -7,
+                                        8,
+                                        0
+                                    ],
+                         "type":  "cube",
+                         "locked":  false,
+                         "uuid":  "cinder-orb1",
+                         "name":  "orb1",
+                         "from":  [
+                                      -8.5,
+                                      6.5,
+                                      -1.5
+                                  ],
+                         "rescale":  false,
+                         "to":  [
+                                    -5.5,
+                                    9.5,
+                                    1.5
+                                ]
+                     },
+                     {
+                         "box_uv":  true,
+                         "uv_offset":  [
+                                           0,
+                                           16
+                                       ],
+                         "origin":  [
+                                        0,
+                                        8,
+                                        7
+                                    ],
+                         "type":  "cube",
+                         "locked":  false,
+                         "uuid":  "cinder-orb2",
+                         "name":  "orb2",
+                         "from":  [
+                                      -1.5,
+                                      6.5,
+                                      5.5
+                                  ],
+                         "rescale":  false,
+                         "to":  [
+                                    1.5,
+                                    9.5,
+                                    8.5
+                                ]
+                     }
+                 ],
+    "visible_box":  [
+                        1,
+                        1,
+                        0
+                    ],
+    "outliner":  [
+                     "cinder-body",
+                     "cinder-orb0",
+                     "cinder-orb1",
+                     "cinder-orb2"
+                 ],
+    "resolution":  {
+                       "height":  32,
+                       "width":  32
+                   },
+    "name":  "living_cinder",
+    "model_identifier":  "living_cinder",
+    "variable_placeholders":  ""
+}
