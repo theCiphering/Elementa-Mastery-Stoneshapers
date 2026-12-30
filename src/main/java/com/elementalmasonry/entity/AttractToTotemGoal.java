@@ -2,6 +2,7 @@ package com.elementalmasonry.entity;
 
 import com.elementalmasonry.block.ShamanTotemBlock;
 import com.elementalmasonry.block.entity.ShamanTotemBlockEntity;
+import com.elementalmasonry.shaman.ShamanProgressionState;
 import com.elementalmasonry.shaman.TotemElement;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
@@ -89,6 +90,9 @@ public class AttractToTotemGoal extends Goal {
 			if (this.mob.level().getBlockEntity(this.targetTotemPos) instanceof ShamanTotemBlockEntity totemBe) {
 				totemBe.attuneTo(this.targetElement);
 				if (this.mob.level() instanceof ServerLevel serverLevel) {
+					if (totemBe.getOwnerUuid() != null && isLivingRankElemental(this.mob)) {
+						ShamanProgressionState.get(serverLevel.getServer()).recordTotemFused(totemBe.getOwnerUuid());
+					}
 					serverLevel.sendParticles(
 							ParticleTypes.END_ROD,
 							this.targetTotemPos.getX() + 0.5,
@@ -115,6 +119,15 @@ public class AttractToTotemGoal extends Goal {
 		this.targetTotemPos = null;
 		this.targetElement = TotemElement.NONE;
 		this.timeoutTicks = 0;
+	}
+
+	private static boolean isLivingRankElemental(Mob mob) {
+		return mob instanceof GranelingEntity
+				|| mob instanceof SandstoneSentinelEntity
+				|| mob instanceof LivingCinderEntity
+				|| mob instanceof LivingAerolithEntity
+				|| mob instanceof LivingDripstoneEntity
+				|| mob instanceof LivingPhalanxEntity;
 	}
 
 	private void moveToTotem() {

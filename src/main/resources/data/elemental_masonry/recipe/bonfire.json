@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "C": {
+      "item": "minecraft:coal"
+    },
+    "F": {
+      "item": "minecraft:campfire"
+    },
+    "L": {
+      "tag": "minecraft:logs"
+    }
+  },
+  "pattern": [
+    " C ",
+    "LFL",
+    "LLL"
+  ],
+  "result": {
+    "count": 1,
+    "id": "elemental_masonry:bonfire"
+  }
+}

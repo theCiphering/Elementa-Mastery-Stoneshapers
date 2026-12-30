@@ -446,7 +446,7 @@ public final class TestingRoomBuilder {
 
 	private static void buildOutdoorWings(ServerLevel level, int cx, int cy, int cz, RandomSource rand) {
 		// Connect smooth walkways out the North, West, and East gateways
-		for (int z = cz - 23; z >= cz - 35; z--) {
+		for (int z = cz - 23; z >= cz - 31; z--) {
 			for (int dx = -1; dx <= 1; dx++) {
 				level.setBlock(new BlockPos(cx + dx, cy, z), Blocks.COBBLESTONE.defaultBlockState(), Block.UPDATE_ALL);
 			}
@@ -462,9 +462,9 @@ public final class TestingRoomBuilder {
 			}
 		}
 
-		// NORTH WING (0, -46): Full 3-Hut Shaman Encampment + Bonfire + Cobbler Pen (exact 3 villagers)
-		BlockPos encampmentCenter = new BlockPos(cx, cy + 1, cz - 46);
-		ShamanEncampmentFeature.placeEncampment(level, encampmentCenter, Direction.NORTH, 3, rand);
+		// NORTH WING (0, -38): Full 3-Hut Shaman Encampment + Bonfire + Cobbler Pen (exact 3 villagers)
+		BlockPos encampmentCenter = new BlockPos(cx, cy + 1, cz - 38);
+		ShamanEncampmentFeature.placeEncampment(level, encampmentCenter, Direction.SOUTH, 3, rand);
 
 		// WEST WING: Burnt Forge Ruin (x=-44, z=-4) & Desert Altar on a Sand Pad (x=-44, z=-18)
 		buildBurntForgeDemo(level, new BlockPos(cx - 44, cy + 1, cz - 4), rand);
@@ -570,8 +570,8 @@ public final class TestingRoomBuilder {
 		};
 		// Spread each totem into its own dedicated section (~32 blocks apart) so effects & boundaries never overlap
 		int[][] offsets = {
-				{-36, -34}, {0, -38}, {36, -34},
-				{-36, 36},  {0, 38},  {36, 36}
+				{-36, -34}, {-20, 40}, {36, -34},
+				{-36, 36},  {20, 40},  {36, 36}
 		};
 		java.util.UUID devOwner = java.util.UUID.nameUUIDFromBytes("Player".getBytes(java.nio.charset.StandardCharsets.UTF_8));
 		for (int i = 0; i < elements.length; i++) {

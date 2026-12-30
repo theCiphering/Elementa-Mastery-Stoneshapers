@@ -29,19 +29,63 @@ public final class ShamanQuestRegistry {
 	) {
 	}
 
-	public static final String TEST_QUEST_ID = "test_quest";
+	public static final String INTRO_CRAFT_TOTEM = "intro_craft_totem";
+	public static final String INTRO_CARVE_TOTEM = "intro_carve_totem";
+	public static final String INTRO_PRESENT_TOTEM = "intro_present_totem";
+	public static final String INTRO_FILLED_GEODE = "intro_filled_geode";
+	public static final String INTRO_FUSE_TOTEM = "intro_fuse_totem";
 
 	private static final Map<String, ShamanQuest> QUESTS = new LinkedHashMap<>();
 
 	static {
 		register(new ShamanQuest(
-				TEST_QUEST_ID,
-				"First Steps",
-				"Hello, wanderer. I am a shaman of this camp. Unfortunately, I am incapable of training you, as you do not seem attuned to the elements... but maybe you could be?",
-				"Carve an Uncarved Totem with a Knife",
-				"Unlocks the next Shamanism Initiate trial",
+				INTRO_CRAFT_TOTEM,
+				"Empty Vessel",
+				"Hello, wanderer. Before you can channel the earth, you must shape a vessel for it. Craft an Empty Totem and keep it on you.",
+				"Craft an Empty Totem (have in inventory)",
+				"Carving Knife",
 				Category.SHARED_INTRO,
 				null,
+				1
+		));
+		register(new ShamanQuest(
+				INTRO_CARVE_TOTEM,
+				"Shaping the Totem",
+				"Now craft an Uncarved Totem, place it in the world, and use your Carving Knife to awaken its form as an unpowered Shaman Totem.",
+				"Place and carve an Uncarved Totem with a Knife",
+				"Unlocks the next Initiate trial",
+				Category.SHARED_INTRO,
+				INTRO_CRAFT_TOTEM,
+				1
+		));
+		register(new ShamanQuest(
+				INTRO_PRESENT_TOTEM,
+				"Return with Totem",
+				"A fine carving. Pick up your unpowered Shaman Totem and bring it back to me so we may prepare the next step.",
+				"Have an unpowered Shaman Totem in your inventory",
+				"5x Crude Hollow Geode",
+				Category.SHARED_INTRO,
+				INTRO_CARVE_TOTEM,
+				1
+		));
+		register(new ShamanQuest(
+				INTRO_FILLED_GEODE,
+				"Living Resonance",
+				"Use a Geode Filler to imbue one of those Crude Hollow Geodes with a Living Elemental shard. Return here holding the filled geode in your hand.",
+				"Hold any basic Filled Geode in your hand",
+				"Elder summons a matching Living Elemental",
+				Category.SHARED_INTRO,
+				INTRO_PRESENT_TOTEM,
+				1
+		));
+		register(new ShamanQuest(
+				INTRO_FUSE_TOTEM,
+				"The First Bond",
+				"Place your Shaman Totem nearby and use your Filled Geode to compel the summoned Living-rank Elemental into it. Unite them to become an official Shaman.",
+				"Fuse a Shaman Totem with a Living-rank Elemental",
+				"Unlocks Camp Dailies & Camp Vendors",
+				Category.SHARED_INTRO,
+				INTRO_FILLED_GEODE,
 				1
 		));
 	}

@@ -1,6 +1,7 @@
 package com.elementalmasonry.registry;
 
 import com.elementalmasonry.ElementalMasonry;
+import com.elementalmasonry.block.entity.BonfireBlockEntity;
 import com.elementalmasonry.block.entity.GeodeFillerBlockEntity;
 import com.elementalmasonry.block.entity.ShamanTotemBlockEntity;
 import com.elementalmasonry.block.entity.StoneshapingFurnaceBlockEntity;
@@ -25,6 +26,12 @@ public final class ModBlockEntities {
 			BuiltInRegistries.BLOCK_ENTITY_TYPE,
 			ElementalMasonry.id("geode_filler"),
 			BlockEntityType.Builder.of(GeodeFillerBlockEntity::new, ModBlocks.GEODE_FILLER).build(null)
+	);
+
+	public static final BlockEntityType<BonfireBlockEntity> BONFIRE = Registry.register(
+			BuiltInRegistries.BLOCK_ENTITY_TYPE,
+			ElementalMasonry.id("bonfire"),
+			BlockEntityType.Builder.of(BonfireBlockEntity::new, ModBlocks.BONFIRE).build(null)
 	);
 
 	private ModBlockEntities() {

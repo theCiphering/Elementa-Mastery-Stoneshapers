@@ -45,7 +45,7 @@ public final class ModNetworking {
 						case ShamanQuestActionPayload.ACTION_ABANDON ->
 								state.abandonQuest(player.getUUID(), payload.questId());
 						case ShamanQuestActionPayload.ACTION_COMPLETE ->
-								state.completeQuest(player.getUUID(), payload.questId(), campId);
+								state.completeQuest(player, payload.questId(), campId);
 					}
 					sendShamanTrials(player, campId);
 				}));
@@ -56,17 +56,19 @@ public final class ModNetworking {
 		ShamanProgressionState.PlayerProgress prog = state.getOrCreate(player.getUUID());
 		int campDailies = campId != null ? prog.getCampDailies(campId) : 0;
 		int campRank = campId != null ? prog.getCampRank(campId) : 1;
+		int campRankProgress = campId != null ? prog.getCampRankProgressPercent(campId) : 0;
 
 		List<String> completed = new ArrayList<>(prog.completedSharedQuests);
 		Map<String, Integer> progressMap = new HashMap<>();
 		for (ShamanQuestRegistry.ShamanQuest q : ShamanQuestRegistry.all().values()) {
-			progressMap.put(q.id(), state.getQuestProgress(player.getUUID(), q));
+			progressMap.put(q.id(), state.getQuestProgress(player, q));
 		}
 
 		ServerPlayNetworking.send(player, new OpenShamanTrialsPayload(
 				campId != null ? campId.toString() : "",
 				campRank,
 				campDailies,
+				campRankProgress,
 				prog.activeSharedQuestId != null ? prog.activeSharedQuestId : "",
 				completed,
 				progressMap
@@ -99,21 +101,37 @@ public final class ModNetworking {
 			String campId,
 			int campRank,
 			int campDailies,
+			int campRankProgress,
 			String activeSharedQuestId,
 			List<String> completedSharedQuests,
 			Map<String, Integer> questProgress
 	) implements CustomPacketPayload {
 		public static final Type<OpenShamanTrialsPayload> TYPE = new Type<>(ElementalMasonry.id("open_shaman_trials"));
 		public static final StreamCodec<RegistryFriendlyByteBuf, OpenShamanTrialsPayload> STREAM_CODEC =
-				StreamCodec.composite(
-						ByteBufCodecs.STRING_UTF8, OpenShamanTrialsPayload::campId,
-						ByteBufCodecs.VAR_INT, OpenShamanTrialsPayload::campRank,
-						ByteBufCodecs.VAR_INT, OpenShamanTrialsPayload::campDailies,
-						ByteBufCodecs.STRING_UTF8, OpenShamanTrialsPayload::activeSharedQuestId,
-						ByteBufCodecs.collection(ArrayList::new, ByteBufCodecs.STRING_UTF8), OpenShamanTrialsPayload::completedSharedQuests,
-						ByteBufCodecs.map(HashMap::new, ByteBufCodecs.STRING_UTF8, ByteBufCodecs.VAR_INT), OpenShamanTrialsPayload::questProgress,
-						OpenShamanTrialsPayload::new
-				);
+				StreamCodec.ofMember(OpenShamanTrialsPayload::write, OpenShamanTrialsPayload::read);
+
+		private void write(RegistryFriendlyByteBuf buf) {
+			buf.writeUtf(this.campId);
+			buf.writeVarInt(this.campRank);
+			buf.writeVarInt(this.campDailies);
+			buf.writeVarInt(this.campRankProgress);
+			buf.writeUtf(this.activeSharedQuestId);
+			buf.writeCollection(this.completedSharedQuests, ByteBufCodecs.STRING_UTF8);
+			buf.writeMap(this.questProgress, ByteBufCodecs.STRING_UTF8, ByteBufCodecs.VAR_INT);
+		}
+
+		private static OpenShamanTrialsPayload read(RegistryFriendlyByteBuf buf) {
+			String campId = buf.readUtf();
+			int campRank = buf.readVarInt();
+			int campDailies = buf.readVarInt();
+			int campRankProgress = buf.readVarInt();
+			String activeSharedQuestId = buf.readUtf();
+			List<String> completedSharedQuests = buf.readCollection(ArrayList::new, ByteBufCodecs.STRING_UTF8);
+			Map<String, Integer> questProgress = buf.readMap(HashMap::new, ByteBufCodecs.STRING_UTF8, ByteBufCodecs.VAR_INT);
+			return new OpenShamanTrialsPayload(
+					campId, campRank, campDailies, campRankProgress, activeSharedQuestId, completedSharedQuests, questProgress
+			);
+		}
 
 		@Override
 		public Type<? extends CustomPacketPayload> type() {

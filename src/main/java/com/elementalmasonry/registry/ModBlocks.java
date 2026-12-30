@@ -1,6 +1,8 @@
 package com.elementalmasonry.registry;
 
 import com.elementalmasonry.ElementalMasonry;
+import com.elementalmasonry.block.BonfireBlock;
+import com.elementalmasonry.block.BonfirePartBlock;
 import com.elementalmasonry.block.GeodeFillerBlock;
 import com.elementalmasonry.block.ShamanTotemBlock;
 import com.elementalmasonry.block.StoneshapingChimneyBlock;
@@ -88,6 +90,31 @@ public final class ModBlocks {
 			new Item.Properties()
 	);
 
+	public static final Block BONFIRE = registerBlock(
+			"bonfire",
+			new BonfireBlock(
+					BlockBehaviour.Properties.ofFullCopy(Blocks.CAMPFIRE)
+							.mapColor(MapColor.WOOD)
+							.strength(2.5f, 4.0f)
+							.lightLevel(state -> 15)
+							.noOcclusion()
+			),
+			new Item.Properties()
+	);
+
+	public static final Block BONFIRE_PART = Registry.register(
+			BuiltInRegistries.BLOCK,
+			ElementalMasonry.id("bonfire_part"),
+			new BonfirePartBlock(
+					BlockBehaviour.Properties.ofFullCopy(Blocks.CAMPFIRE)
+							.mapColor(MapColor.WOOD)
+							.strength(2.5f, 4.0f)
+							.lightLevel(state -> 15)
+							.noLootTable()
+							.noOcclusion()
+			)
+	);
+
 	private ModBlocks() {
 	}
 
@@ -123,6 +150,7 @@ public final class ModBlocks {
 			entries.accept(STONESHAPING_FURNACE_BASE);
 			entries.accept(STONESHAPING_CHIMNEY);
 			entries.accept(GEODE_FILLER);
+			entries.accept(BONFIRE);
 			entries.accept(UNCARVED_TOTEM);
 			entries.accept(SHAMAN_TOTEM);
 		});

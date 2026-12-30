@@ -14,6 +14,7 @@ import com.elementalmasonry.client.model.SandstoneSentinelModel;
 import com.elementalmasonry.client.model.ShamanAccessoriesModel;
 import com.elementalmasonry.client.model.StoneshaperMerchantPackModel;
 import com.elementalmasonry.client.model.TaigastoneElementalModel;
+import com.elementalmasonry.client.render.BonfireRenderer;
 import com.elementalmasonry.client.render.CobblerRenderer;
 import com.elementalmasonry.client.render.EmberstoneElementalRenderer;
 import com.elementalmasonry.client.render.GeodeFillerRenderer;
@@ -125,6 +126,7 @@ public class ElementalMasonryClient implements ClientModInitializer {
 		MenuScreens.register(ModMenuTypes.STONESHAPING_FURNACE, StoneshapingFurnaceScreen::new);
 		BlockEntityRenderers.register(ModBlockEntities.STONESHAPING_FURNACE, StoneshapingFurnaceRenderer::new);
 		BlockEntityRenderers.register(ModBlockEntities.GEODE_FILLER, GeodeFillerRenderer::new);
+		BlockEntityRenderers.register(ModBlockEntities.BONFIRE, BonfireRenderer::new);
 
 		ClientPlayNetworking.registerGlobalReceiver(ModNetworking.OpenShamanTrialsPayload.TYPE, (payload, context) ->
 				context.client().execute(() -> {

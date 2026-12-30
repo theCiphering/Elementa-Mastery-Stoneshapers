@@ -104,6 +104,7 @@ public final class ModItems {
 						output.accept(ModBlocks.STONESHAPING_FURNACE_BASE);
 						output.accept(ModBlocks.STONESHAPING_CHIMNEY);
 						output.accept(ModBlocks.GEODE_FILLER);
+						output.accept(ModBlocks.BONFIRE);
 						output.accept(ModBlocks.UNCARVED_TOTEM);
 						output.accept(ModBlocks.SHAMAN_TOTEM);
 						output.accept(EMPTY_TOTEM);
